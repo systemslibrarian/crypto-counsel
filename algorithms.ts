@@ -753,7 +753,7 @@ export const ALGORITHMS: Algorithm[] = [
     useCases:"Ukrainian government and digital signatures.",
     status:"standard", statusLabel:"DSTU 7564:2014",
     recommendation:"acceptable",
-    recommendationRationale:"Ukrainian national standard (DSTU 7564:2014). Based on AES-like (Rijndael) round functions adapted for hashing. Required for Ukrainian government applications.",
+    recommendationRationale:"Ukrainian national hash standard (DSTU 7564:2014, effective April 1, 2015). The Kupyna family supports byte-aligned output lengths from 8 to 512 bits. This entry describes Kupyna-256. Follow the output length required by the applicable profile.",
     recommendationChangesWhen:"Downgrade to legacy if adoption remains exclusively Ukraine-regional with no international uptake or audit.",
     whyNotThis:"Very limited deployment and cryptanalysis outside Ukraine. Narrow ecosystem support. Use SHA-256 unless Ukrainian compliance is required.",
     assumptions:"Security relies on AES-like round functions in a sponge-like construction. Limited international cryptanalysis compared to SHA-2 and SHA-3 family. Regional standard with narrow deployment outside Ukraine.",
