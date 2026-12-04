@@ -120,3 +120,15 @@ test('unloaded corpus provides no invented sources', () => {
   assert.equal(context.text, '');
   assert.equal(context.sources.length, 0);
 });
+
+test('named Hybrid Wire retrieval scopes the timing and added payload', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_hybrid_wire');
+  const context = app.getContext('What does the X25519 ML-KEM Hybrid Wire browser benchmark count?');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /2,272 raw additional bytes/);
+  assert.match(doc.text, /50 rounds per path in the current browser/);
+  assert.match(doc.text, /Network and TLS handshake processing are outside that measurement/);
+});
