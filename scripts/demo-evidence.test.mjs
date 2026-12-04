@@ -19,6 +19,18 @@ test('named WEP retrieval preserves source-backed attack distinctions and teachi
   assert.match(context.text, /not a guarantee for this browser/);
 });
 
+test('named Search Vault retrieval preserves the limits of observable leakage', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const context = app.getContext('What does Search Vault teach?');
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_search_vault');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /can fit the same observations even with exact background statistics/);
+  assert.match(doc.text, /does not measure a realistic error range/);
+  assert.match(doc.text, /does not measure a plaintext baseline/);
+});
+
 test('source chips cite the actual README, algorithm category and standalone demo', () => {
   const app = loadApp(html);
   app.load(corpus);
