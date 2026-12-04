@@ -31,6 +31,17 @@ test('named Search Vault retrieval preserves the limits of observable leakage', 
   assert.match(doc.text, /does not measure a plaintext baseline/);
 });
 
+test('named Syndrome Hints retrieval scopes exact hints to nonzero positions', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const context = app.getContext('What does Syndrome Hints teach?');
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_syndrome_hints');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /reading w arbitrary positions can leave support unknown/);
+  assert.match(doc.text, /A separate panel models information about a block's weight/);
+});
+
 test('source chips cite the actual README, algorithm category and standalone demo', () => {
   const app = loadApp(html);
   app.load(corpus);
