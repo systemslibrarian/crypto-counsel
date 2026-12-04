@@ -42,6 +42,17 @@ test('named Syndrome Hints retrieval scopes exact hints to nonzero positions', (
   assert.match(doc.text, /A separate panel models information about a block's weight/);
 });
 
+test('named Protocol Checker retrieval distinguishes exhaustion and the search cap', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const context = app.getContext('What does Protocol Checker teach?');
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_protocol_checker');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /a witness, an exhausted configured model, or an inconclusive stop at the state cap/);
+  assert.match(doc.text, /Peer authentication requires a separate goal/);
+});
+
 test('named SPDZ Forge retrieval scopes authentication and abort', () => {
   const app = loadApp(html);
   app.load(corpus);
