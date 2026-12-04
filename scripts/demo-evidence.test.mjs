@@ -62,6 +62,8 @@ test('named SPDZ Forge retrieval scopes authentication and abort', () => {
   assert.ok(context.text.includes(doc.text));
   assert.match(doc.text, /A failed check requires rejecting the candidate result/);
   assert.match(doc.text, /independent of a hidden uniform key/);
+  assert.match(doc.text, /Opening the sum requires combining the result shares/);
+  assert.match(doc.text, /knows one operand can infer the other/);
 });
 
 test('named SPAKE Gate retrieval distinguishes completed exchanges, exposed roles, and dictionary limits', () => {
