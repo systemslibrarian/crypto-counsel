@@ -53,6 +53,18 @@ test('named SPDZ Forge retrieval scopes authentication and abort', () => {
   assert.match(doc.text, /independent of a hidden uniform key/);
 });
 
+test('named SPAKE Gate retrieval distinguishes completed exchanges, exposed roles, and dictionary limits', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const context = app.getContext('What does SPAKE Gate teach?');
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_spake_gate');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /exposure of the registration record enables impersonation of the server role/);
+  assert.match(doc.text, /The client role requires a separate client secret/);
+  assert.match(doc.text, /An exhausted list establishes only that none of those candidates matched/);
+});
+
 test('source chips cite the actual README, algorithm category and standalone demo', () => {
   const app = loadApp(html);
   app.load(corpus);
