@@ -144,3 +144,15 @@ test('Sphinx Mix retrieval distinguishes sender entropy from delivery evidence',
   assert.match(doc.text, /If nothing is delivered, sender entropy is unavailable/);
   assert.match(doc.text, /effective size is 2\^H/);
 });
+
+test('Format Ward grounding preserves the scope of the reported FF3-1 result', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_format_ward');
+  const context = app.getContext('What does crypto-lab-format-ward say about the FF3-1 domain size?');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /N=1,000 denotes one Feistel half/);
+  assert.match(doc.text, /N\^2=1,000,000 values/);
+  assert.match(doc.text, /distinguishing with advantage at least 0\.1/);
+});
