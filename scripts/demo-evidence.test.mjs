@@ -65,6 +65,17 @@ test('named SPAKE Gate retrieval distinguishes completed exchanges, exposed role
   assert.match(doc.text, /An exhausted list establishes only that none of those candidates matched/);
 });
 
+test('named PAKE Gate retrieval distinguishes the effects of SRP verifier exposure', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const context = app.getContext('What does PAKE Gate teach?');
+  const document = corpus.find((entry) => entry.id === 'demo_crypto_lab_pake_gate');
+  assert.ok(context.sources.find((source) => source.id === document.id)?.complete);
+  assert.ok(context.text.includes(document.text));
+  assert.match(document.text, /impersonate the server to that user and test password guesses offline/);
+  assert.match(document.text, /does not let someone log in as the client to the legitimate server/);
+});
+
 test('source chips cite the actual README, algorithm category and standalone demo', () => {
   const app = loadApp(html);
   app.load(corpus);
