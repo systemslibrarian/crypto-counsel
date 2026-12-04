@@ -132,3 +132,15 @@ test('named Hybrid Wire retrieval scopes the timing and added payload', () => {
   assert.match(doc.text, /50 rounds per path in the current browser/);
   assert.match(doc.text, /Network and TLS handshake processing are outside that measurement/);
 });
+
+test('Sphinx Mix retrieval distinguishes sender entropy from delivery evidence', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_sphinx_mix');
+  const context = app.getContext('What does crypto-lab-sphinx-mix report when a pool holds all packets?');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /with or without cover traffic/);
+  assert.match(doc.text, /If nothing is delivered, sender entropy is unavailable/);
+  assert.match(doc.text, /effective size is 2\^H/);
+});
