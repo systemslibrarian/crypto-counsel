@@ -191,3 +191,16 @@ test('named Masked Core retrieval scopes the result to the finite classroom fixt
   assert.match(doc.text, /measured ranks apply to the simulated leakage, seed, and trace budget/);
   assert.doesNotMatch(doc.text, /never converges/);
 });
+
+test('named Shelf Oracle retrieval keeps its 40-trial result scoped to the short shelf', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const id = 'demo_crypto_lab_shelf_oracle';
+  const doc = corpus.find((entry) => entry.id === id);
+  const context = app.getContext('What does Shelf Oracle teach?');
+  assert.ok(context.sources.find((source) => source.id === id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /40-trial classroom comparison on a 16-position shelf/);
+  assert.match(doc.text, /privacy argument relies on decision Ring-LWE/);
+  assert.doesNotMatch(doc.text, /right every time/);
+});
