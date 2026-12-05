@@ -133,6 +133,19 @@ test('named Hybrid Wire retrieval scopes the timing and added payload', () => {
   assert.match(doc.text, /Network and TLS handshake processing are outside that measurement/);
 });
 
+test('Shelf Oracle retrieval scopes the direct scan and security comparison', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_shelf_oracle');
+  const context = app.getContext('What does Shelf Oracle teach?');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /Its full scan is a property of this construction/);
+  assert.match(doc.text, /probes eight records online after client-specific setup/);
+  assert.match(doc.text, /The table uses a different error distribution/);
+  assert.match(doc.text, /makes no 128-bit security claim/);
+});
+
 test('Sphinx Mix retrieval distinguishes sender entropy from delivery evidence', () => {
   const app = loadApp(html);
   app.load(corpus);
