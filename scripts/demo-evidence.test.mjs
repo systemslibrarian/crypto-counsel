@@ -204,3 +204,15 @@ test('named Shelf Oracle retrieval keeps its 40-trial result scoped to the short
   assert.match(doc.text, /privacy argument relies on decision Ring-LWE/);
   assert.doesNotMatch(doc.text, /right every time/);
 });
+
+test('named Educational RSA retrieval scopes OAEP and PSS to PKCS #1 and protocol requirements', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const context = app.getContext('What does Educational RSA teach?');
+  const document = corpus.find((entry) => entry.id === 'demo_crypto_lab_rsa_educational');
+  assert.ok(context.sources.find((source) => source.id === document.id)?.complete);
+  assert.ok(context.text.includes(document.text));
+  assert.match(document.text, /Production protocols specify the RSA scheme[.]/);
+  assert.match(document.text, /retain the v1[.]5 schemes for compatibility/);
+  assert.match(document.text, /compares deterministic textbook RSA ciphertext with randomized WebCrypto RSA-OAEP ciphertext/);
+});
