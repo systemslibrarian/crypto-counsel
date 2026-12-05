@@ -156,3 +156,12 @@ test('Format Ward grounding preserves the scope of the reported FF3-1 result', (
   assert.match(doc.text, /N\^2=1,000,000 values/);
   assert.match(doc.text, /distinguishing with advantage at least 0\.1/);
 });
+
+test('McEliece Gate grounding identifies both published 348864 key sizes', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const context = app.getContext('How large are the mceliece348864 public and private keys in McEliece Gate?');
+  assert.ok(context.sources.find(source => source.id === 'demo_crypto_lab_mceliece_gate')?.complete);
+  assert.match(context.text, /public key is 261,120 bytes \(255 KiB\) and the private key is 6,492 bytes/);
+  assert.doesNotMatch(context.text, /261 KB private key/);
+});
