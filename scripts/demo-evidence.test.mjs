@@ -178,3 +178,16 @@ test('McEliece Gate grounding identifies both published 348864 key sizes', () =>
   assert.match(context.text, /public key is 261,120 bytes \(255 KiB\) and the private key is 6,492 bytes/);
   assert.doesNotMatch(context.text, /261 KB private key/);
 });
+
+test('named Masked Core retrieval scopes the result to the finite classroom fixture', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const context = app.getContext('What does Masked Core teach?');
+  const id = 'demo_crypto_lab_masked_core';
+  const doc = corpus.find((entry) => entry.id === id);
+  assert.ok(context.sources.find((source) => source.id === id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /finite seeded first-order trial with masking does not resolve the byte/);
+  assert.match(doc.text, /measured ranks apply to the simulated leakage, seed, and trace budget/);
+  assert.doesNotMatch(doc.text, /never converges/);
+});
