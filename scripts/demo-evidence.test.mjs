@@ -248,3 +248,19 @@ test('named Shelf Oracle retrieval distinguishes observed residuals from modeled
   assert.match(document.text, /measured rounding margin can rise or fall between steps/);
   assert.match(document.text, /six-sigma estimate models typical noise/);
 });
+
+test('Harvest Vault and Grover retrieval keeps the planning baseline and query scope', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const harvest = app.getContext('What does Harvest Vault teach?');
+  const grover = app.getContext('What does Crypto Lab Grover teach?');
+  assert.ok(harvest.sources.find(source => source.id === 'demo_crypto_lab_harvest_vault')?.complete);
+  assert.match(harvest.text, /fixed 2026 baseline/);
+  assert.match(harvest.text, /session keys depend on quantum-vulnerable key establishment/);
+  assert.ok(grover.sources.find(source => source.id === 'demo_crypto_lab_grover')?.complete);
+  assert.match(grover.text, /2\^128 for a 256-bit key/);
+  assert.match(grover.text, /Query counts do not measure gate count, elapsed time or practical feasibility/);
+  for (const id of ['aes256gcm', 'aes256gcmsiv']) {
+    assert.match(corpus.find(row => row.id === id).text, /ideal generic AES-256 key-search query count/);
+  }
+});
