@@ -566,7 +566,7 @@ export const ALGORITHMS: Algorithm[] = [
     bestAttack:"NTRU lattice attacks (est. 2^108+)",
     reductionQuality:"Short vector problem in NTRU lattices",
     performance:"~5ms sign (discrete Gaussian), ~0.1ms verify",
-    notes:"Smallest PQ signatures. Constant-time floating point signing is very hard to implement safely."
+    notes:"Smallest PQ signatures. The 666-byte figure is the padded Falcon-512 encoding. Raw compressed signatures vary in length. Constant-time floating point signing is very hard to implement safely."
   },
   { id:"slh_dsa", name:"SLH-DSA (SPHINCS+)", category:"signature", family:"Hash-based", origin:"🇪🇺 Europe",
     originDetail:"Bernstein, Hülsing (NL), Kölbl (DK), et al.",
