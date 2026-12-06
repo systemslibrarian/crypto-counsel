@@ -7,6 +7,16 @@ import { loadApp } from './app-runtime.mjs';
 const corpus = JSON.parse(readFileSync(new URL('../corpus.json', import.meta.url), 'utf8'));
 const html = process.env.COUNSEL_APP_HTML || fileURLToPath(new URL('../index.html', import.meta.url));
 
+test('Protocol Compose retrieval scopes the record-composition checklist', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_protocol_compose');
+  const context = app.getContext('What does Protocol Compose teach?');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.match(context.text, /covers the selected construction and verification order/);
+  assert.match(context.text, /replay handling require separate review/);
+});
+
 test('named WEP retrieval preserves source-backed attack distinctions and teaching limits', () => {
   const app = loadApp(html);
   app.load(corpus);
