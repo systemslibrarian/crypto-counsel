@@ -236,3 +236,15 @@ test('Phantom Vault answers keep the exact input encoding and trimming rules', (
   assert.match(context.text, /entered UTF-8 bytes, including spaces, without Unicode normalization/);
   assert.match(context.text, /trims surrounding whitespace from service and username, while preserving their case/);
 });
+
+test('named Shelf Oracle retrieval distinguishes observed residuals from modeled growth', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const context = app.getContext('What does Shelf Oracle teach?');
+  const document = corpus.find((entry) => entry.id === 'demo_crypto_lab_shelf_oracle');
+  assert.ok(context.sources.find((source) => source.id === document.id)?.complete);
+  assert.ok(context.text.includes(document.text));
+  assert.match(document.text, /errors can reinforce or offset each other/);
+  assert.match(document.text, /measured rounding margin can rise or fall between steps/);
+  assert.match(document.text, /six-sigma estimate models typical noise/);
+});
