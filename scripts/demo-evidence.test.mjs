@@ -226,3 +226,13 @@ test('named Educational RSA retrieval scopes OAEP and PSS to PKCS #1 and protoco
   assert.match(document.text, /retain the v1[.]5 schemes for compatibility/);
   assert.match(document.text, /compares deterministic textbook RSA ciphertext with randomized WebCrypto RSA-OAEP ciphertext/);
 });
+
+test('Phantom Vault answers keep the exact input encoding and trimming rules', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const context = app.getContext('What does Phantom Vault teach?');
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_phantom_vault');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.match(context.text, /entered UTF-8 bytes, including spaces, without Unicode normalization/);
+  assert.match(context.text, /trims surrounding whitespace from service and username, while preserving their case/);
+});
