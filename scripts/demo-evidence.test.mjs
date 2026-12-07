@@ -178,6 +178,8 @@ test('Format Ward grounding preserves the scope of the reported FF3-1 result', (
   assert.match(doc.text, /N=1,000 denotes one Feistel half/);
   assert.match(doc.text, /N\^2=1,000,000 values/);
   assert.match(doc.text, /distinguishing with advantage at least 0\.1/);
+  assert.match(doc.text, /checksum such as Luhn or an application business rule can still reject ciphertext/);
+  assert.match(doc.text, /reversible encryption and does not establish PCI DSS compliance/);
 });
 
 test('McEliece Gate grounding identifies both published 348864 key sizes', () => {
