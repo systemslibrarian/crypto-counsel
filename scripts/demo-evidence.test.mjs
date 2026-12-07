@@ -41,6 +41,19 @@ test('named Search Vault retrieval preserves the limits of observable leakage', 
   assert.match(doc.text, /does not measure a plaintext baseline/);
 });
 
+test('named Rekey Relay retrieval scopes the classroom adaptation and rotation', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_rekey_relay');
+  const context = app.getContext('What does Rekey Relay teach?');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /original uses multiplication modulo a prime/);
+  assert.match(doc.text, /separate HKDF-SHA-256 and AES-256-GCM wrapper/);
+  assert.match(doc.text, /encrypts one new message under a fresh key pair/);
+  assert.match(doc.text, /Existing ciphertexts keep their old keys and delegations/);
+});
+
 test('named Syndrome Hints retrieval scopes exact hints to nonzero positions', () => {
   const app = loadApp(html);
   app.load(corpus);
