@@ -74,6 +74,8 @@ test('named Protocol Checker retrieval distinguishes exhaustion and the search c
   assert.ok(context.text.includes(doc.text));
   assert.match(doc.text, /a witness, an exhausted configured model, or an inconclusive stop at the state cap/);
   assert.match(doc.text, /Peer authentication requires a separate goal/);
+  assert.match(doc.text, /only with the corresponding decryption key/);
+  assert.doesNotMatch(doc.text, /a ciphertext addressed to someone else/);
 });
 
 test('named SPDZ Forge retrieval scopes authentication and abort', () => {
