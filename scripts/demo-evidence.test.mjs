@@ -281,3 +281,14 @@ test('Harvest Vault and Grover retrieval keeps the planning baseline and query s
     assert.match(corpus.find(row => row.id === id).text, /ideal generic AES-256 key-search query count/);
   }
 });
+
+test('named GGH Trapdoor retrieval preserves the actual-noise qualification', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_ggh_trapdoor');
+  const context = app.getContext('What does GGH Trapdoor teach?');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(context.text, /uniform draw can still contain only ±3/);
+  assert.match(context.text, /Use the displayed error vector to decide/);
+});
