@@ -15,6 +15,8 @@ test('named Key Exchange retrieval distinguishes the classroom calculation from 
   assert.ok(context.sources.find((source) => source.id === document.id)?.complete);
   assert.match(context.text, /educational HKDF calculation from a visible toy DH value and ML-KEM secret/);
   assert.match(context.text, /separate X25519MLKEM768 comparison/);
+  assert.match(context.text, /2,048-bit modulus with a 224-bit subgroup at 112 bits of comparable classical strength/);
+  assert.match(context.text, /does not give the runtime of the classroom search/);
 });
 
 test('Protocol Compose retrieval scopes the record-composition checklist', () => {
