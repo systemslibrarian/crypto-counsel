@@ -7,6 +7,16 @@ import { loadApp } from './app-runtime.mjs';
 const corpus = JSON.parse(readFileSync(new URL('../corpus.json', import.meta.url), 'utf8'));
 const html = process.env.COUNSEL_APP_HTML || fileURLToPath(new URL('../index.html', import.meta.url));
 
+test('named Key Exchange retrieval distinguishes the classroom calculation from TLS', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const context = app.getContext('What does Key Exchange teach?');
+  const document = corpus.find((entry) => entry.id === 'demo_crypto_lab_key_exchange');
+  assert.ok(context.sources.find((source) => source.id === document.id)?.complete);
+  assert.match(context.text, /educational HKDF calculation from a visible toy DH value and ML-KEM secret/);
+  assert.match(context.text, /separate X25519MLKEM768 comparison/);
+});
+
 test('Protocol Compose retrieval scopes the record-composition checklist', () => {
   const app = loadApp(html);
   app.load(corpus);
