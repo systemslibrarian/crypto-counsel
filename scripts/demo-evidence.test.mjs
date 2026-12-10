@@ -64,6 +64,8 @@ test('named Rekey Relay retrieval scopes the classroom adaptation and rotation',
   assert.match(doc.text, /separate HKDF-SHA-256 and AES-256-GCM wrapper/);
   assert.match(doc.text, /encrypts one new message under a fresh key pair/);
   assert.match(doc.text, /Existing ciphertexts keep their old keys and delegations/);
+  assert.match(doc.text, /Alice’s key is refused for Bob’s transformed copy/);
+  assert.match(doc.text, /Alice can still decrypt an original ciphertext she kept/);
 });
 
 test('named Syndrome Hints retrieval scopes exact hints to nonzero positions', () => {
