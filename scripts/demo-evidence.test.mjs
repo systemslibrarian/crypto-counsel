@@ -217,6 +217,25 @@ test('Format Ward grounding preserves the scope of the reported FF3-1 result', (
   assert.match(doc.text, /does not claim to recover AES keys, break conforming FF3-1 parameters/);
 });
 
+test('Salamander grounding separates commitment games from their literature boundaries', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_salamander');
+  const context = app.getContext('What does crypto-lab-salamander teach about GCM and CAU-C1?');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /def build_input\(\) -> bytes:/);
+  assert.match(doc.text, /8,192 keys is about 0\.865/);
+  assert.match(doc.text, /2,048 keys it is 0\.117, not 0\.118/);
+  assert.match(doc.text, /scoped WebCrypto evidence to standard GCM/);
+  assert.match(doc.text, /Poly1305's separate restrictions and arithmetic from GCM's equation/);
+  assert.match(doc.text, /surveys early nonconforming OPAQUE implementations rather than describing an attack this lab builds/);
+  assert.match(doc.text, /candidate set and an observable acceptance signal/);
+  assert.match(doc.text, /unused general `ghash\(\{ aad, ct \}\)` path adds a spurious zero ciphertext block/);
+  assert.match(doc.text, /five fixed findings and one blocked decision/);
+  assert.match(doc.text, /status is BLOCKED rather than complete/);
+});
+
 test('McEliece Gate grounding identifies both published 348864 key sizes', () => {
   const app = loadApp(html);
   app.load(corpus);
