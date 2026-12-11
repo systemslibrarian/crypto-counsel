@@ -236,6 +236,24 @@ test('Salamander grounding separates commitment games from their literature boun
   assert.match(doc.text, /status is BLOCKED rather than complete/);
 });
 
+test('OTP Vault grounding separates perfect secrecy from biased and reused-pad games', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_otp_vault');
+  const context = app.getContext('What does crypto-lab-otp-vault teach about fresh, biased and reused pads?');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /def adversary\(oracle\) -> int:/);
+  assert.match(doc.text, /success one half and unnormalized distinguishing advantage zero/);
+  assert.match(doc.text, /one-byte success is exactly 3807\/4096/);
+  assert.match(doc.text, /two sequential challenge queries under one pad/);
+  assert.match(doc.text, /not an AES or ChaCha20 implementation/);
+  assert.match(doc.text, /revised third edition \(2025\)/);
+  assert.match(doc.text, /Definition 3\.18 and Proposition 3\.19/);
+  assert.match(doc.text, /two fixed and five no-change findings, with no blocked decision/);
+  assert.match(doc.text, /does not create a chosen-plaintext oracle/);
+});
+
 test('McEliece Gate grounding identifies both published 348864 key sizes', () => {
   const app = loadApp(html);
   app.load(corpus);
