@@ -209,6 +209,12 @@ test('Format Ward grounding preserves the scope of the reported FF3-1 result', (
   assert.match(doc.text, /distinguishing with advantage at least 0\.1/);
   assert.match(doc.text, /checksum such as Luhn or an application business rule can still reject ciphertext/);
   assert.match(doc.text, /reversible encryption and does not establish PCI DSS compliance/);
+  assert.match(doc.text, /def recover\(oracle\) -> bytes:/);
+  assert.match(doc.text, /paired ciphertexts under fresh chosen tweaks/);
+  assert.match(doc.text, /predicted success about 0\.951 against the valid-guess baseline 1\/3/);
+  assert.match(doc.text, /parameter precondition does not hold on the toy domain/);
+  assert.match(doc.text, /eight no-change findings and no blocked decision/);
+  assert.match(doc.text, /does not claim to recover AES keys, break conforming FF3-1 parameters/);
 });
 
 test('McEliece Gate grounding identifies both published 348864 key sizes', () => {
