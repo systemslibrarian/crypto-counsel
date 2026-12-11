@@ -254,6 +254,24 @@ test('OTP Vault grounding separates perfect secrecy from biased and reused-pad g
   assert.match(doc.text, /does not create a chosen-plaintext oracle/);
 });
 
+test('Vigenère Break grounding separates recovery measurements from period heuristics', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_vigenere_break');
+  const context = app.getContext('What does crypto-lab-vigenere-break teach about its Python recovery game?');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /def recover\(oracle\) -> bytes:/);
+  assert.match(doc.text, /3–6-letter repeating key/);
+  assert.match(doc.text, /12–16 letters/);
+  assert.match(doc.text, /predicted to succeed about 0\.9375 in the short mode and 0\.544 in the long mode/);
+  assert.match(doc.text, /finite zero counts do not make the best prior guess's exact probability literally zero/);
+  assert.match(doc.text, /proper divisors or multiples can preserve language-shaped columns/);
+  assert.match(doc.text, /first threshold crossing is a bounded heuristic/);
+  assert.match(doc.text, /four wording\/citation fixes, three no-change findings and no cryptographic-logic change/);
+  assert.match(doc.text, /does not report a distinguishing advantage for this recovery game/);
+});
+
 test('McEliece Gate grounding identifies both published 348864 key sizes', () => {
   const app = loadApp(html);
   app.load(corpus);
