@@ -272,6 +272,25 @@ test('Vigenère Break grounding separates recovery measurements from period heur
   assert.match(doc.text, /does not report a distinguishing advantage for this recovery game/);
 });
 
+test('Enclave Breach grounding preserves page-trace predictions and the blocked decoder decision', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_enclave_breach');
+  const context = app.getContext('What does crypto-lab-enclave-breach teach about its Python page-trace game?');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /def adversary\(oracle\) -> int:/);
+  assert.match(doc.text, /fault counts are 5 and 7/);
+  assert.match(doc.text, /both have count 9/);
+  assert.match(doc.text, /exact success 1\/2/);
+  assert.match(doc.text, /shared immutable release 2026\.12\.10\.1/);
+  assert.match(doc.text, /synchronous page fault aborts/);
+  assert.match(doc.text, /Accuracy pass remains BLOCKED/);
+  assert.match(doc.text, /exponent 0 has three faults and exponent 1 has four/);
+  assert.match(doc.text, /fully erased observation also supports zero known bits/);
+  assert.match(doc.text, /preserving exponentiation, page schedules, the default 0xb5 vector/);
+});
+
 test('McEliece Gate grounding identifies both published 348864 key sizes', () => {
   const app = loadApp(html);
   app.load(corpus);
