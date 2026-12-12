@@ -367,6 +367,7 @@ test('Harvest Vault and Grover retrieval keeps the planning baseline and query s
   const grover = app.getContext('What does Crypto Lab Grover teach?');
   assert.ok(harvest.sources.find(source => source.id === 'demo_crypto_lab_harvest_vault')?.complete);
   assert.match(harvest.text, /fixed 2026 baseline/);
+  assert.match(harvest.text, /notice encrypted at the 2026 planning baseline expires in 2031/);
   assert.match(harvest.text, /session keys depend on quantum-vulnerable key establishment/);
   assert.ok(grover.sources.find(source => source.id === 'demo_crypto_lab_grover')?.complete);
   assert.match(grover.text, /2\^128 for a 256-bit key/);
