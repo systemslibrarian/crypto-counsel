@@ -338,6 +338,19 @@ test('named Educational RSA retrieval scopes OAEP and PSS to PKCS #1 and protoco
   assert.match(document.text, /compares deterministic textbook RSA ciphertext with randomized WebCrypto RSA-OAEP ciphertext/);
 });
 
+test('AES Modes grounding records the fixed GCM edge and post-pass source-cap blocker', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_aes_modes');
+  const context = app.getContext('What is the AES Modes accuracy boundary?');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /zero denominator now reports insufficient information instead of manufacturing H = 0/);
+  assert.match(doc.text, /quantum-AES guidance sourced beyond this lab's already-exceeded five-primary-source cap/);
+  assert.match(doc.text, /Accuracy track is explicitly blocked/);
+  assert.equal(doc.reviewed.lab_commit, '126bc73efebe2063a6ddb7f0e88813a206b2d822');
+});
+
 test('DC-net grounding separates graph-specific anonymity from accountability systems', () => {
   const app = loadApp(html);
   app.load(corpus);
@@ -363,8 +376,10 @@ test('Educational RSA grounding keeps textbook equality separate from the OAEP c
   assert.match(doc.text, /win every trial/);
   assert.match(doc.text, /expected success approximately 1\/2/);
   assert.match(doc.text, /ciphertext variation alone is not a proof of OAEP security/);
-  assert.match(doc.text, /one fixed and three no-change findings/);
-  assert.match(doc.text, /numerical gate and cryptographic code did not change/);
+  assert.match(doc.text, /two fixed and three no-change dispositions/);
+  assert.match(doc.text, /RFC 8017 citation now names K[.] Moriarty as editor/);
+  assert.match(doc.text, /Accuracy track is explicitly blocked pending a source substitution/);
+  assert.equal(doc.reviewed.lab_commit, 'a7e729599f10add5dd95844f69ca7ed30238d742');
 });
 
 test('Patron Shield grounding owns uniform, biased and colluding privacy games', () => {
@@ -410,6 +425,91 @@ test('ChaCha20 Stream grounding keeps nonce reuse and implementation claims scop
   assert.match(doc.text, /requires nonce uniqueness under a key/);
   assert.match(doc.text, /does not establish end-to-end side-channel or fault resistance/);
   assert.match(doc.text, /not a break of ordinary full 20-round ChaCha20/);
+});
+
+test('Blind Relay grounding separates the split view from metadata and collusion controls', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_blind_relay');
+  const context = app.getContext('What does the Blind Relay Python Challenge measure?');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /def adversary\(oracle\) -> int:/);
+  assert.match(doc.text, /equalized split-view game has success 1\/2/);
+  assert.match(doc.text, /padding hides the declared length join but not arbitrary traffic correlation/);
+  assert.match(doc.text, /not a deployment deanonymization rate/);
+});
+
+test('Card Trick grounding owns the exact finite dealer probabilities', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_card_trick');
+  const context = app.getContext('What does the Card Trick Python Challenge measure?');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /exact success 1\/2 for the uniform dealer, 5\/8 for the four-depth dealer and 1 for the fixed cut/);
+  assert.match(doc.text, /not generalized to every physical shuffle/);
+});
+
+test('Covert Channel grounding scopes the detector to its synthetic carrier model', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_covert_channel_studio');
+  const context = app.getContext('What does the Covert Channel Studio Python Challenge measure?');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /exact balanced success 0[.]9 for the declared fixture/);
+  assert.match(doc.text, /only inside a declared carrier and detector model/);
+  assert.match(doc.text, /not presented as a calibrated probability/);
+});
+
+test('DP Noise grounding distinguishes an ideal expectation from a finite estimate', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_dp_noise');
+  const context = app.getContext('What does the DP Noise Python Challenge measure?');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /exp\(epsilon\)\/\(1\+exp\(epsilon\)\)/);
+  assert.match(doc.text, /measured estimate can land on either side/);
+  assert.match(doc.text, /about 1[.]019996 times that line/);
+});
+
+test('ORAM Vault grounding keeps the access-trace experiment inside its model', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_oram_vault');
+  const context = app.getContext('What does the ORAM Vault Python Challenge measure?');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /direct-address positive control.*exact success 1/s);
+  assert.match(doc.text, /Path ORAM game.*success 1\/2/s);
+  assert.match(doc.text, /does not inherit multi-client integrity or access control/);
+});
+
+test('OT Gate grounding separates the invalid-point control from validated OT', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_ot_gate');
+  const context = app.getContext('What does the OT Gate Python Challenge measure?');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /valid prime-order group.*success is 1\/2/s);
+  assert.match(doc.text, /invalid torsion-point positive control.*exact success 1/s);
+  assert.match(doc.text, /original CDH-only UC proof has a gap/);
+  assert.match(doc.text, /extension remains explicitly semi-honest/);
+});
+
+test('Pseudorandom Code grounding owns the weak-key and normal-key predictions', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_pseudorandom_code');
+  const context = app.getContext('What does the Pseudorandom Code Python Challenge measure?');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /exact weak-key success 0[.]7025 and signed advantage 0[.]405/);
+  assert.match(doc.text, /normal-key no-repeat control has success 1\/2/);
+  assert.match(doc.text, /frequency and runs tests cannot replace cryptanalysis/);
 });
 
 test('Phantom Vault answers keep the exact input encoding and trimming rules', () => {
