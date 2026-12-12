@@ -334,8 +334,82 @@ test('named Educational RSA retrieval scopes OAEP and PSS to PKCS #1 and protoco
   assert.ok(context.sources.find((source) => source.id === document.id)?.complete);
   assert.ok(context.text.includes(document.text));
   assert.match(document.text, /Production protocols specify the RSA scheme[.]/);
-  assert.match(document.text, /retain the v1[.]5 schemes for compatibility/);
+  assert.match(document.text, /retains the v1[.]5 schemes for compatibility/);
   assert.match(document.text, /compares deterministic textbook RSA ciphertext with randomized WebCrypto RSA-OAEP ciphertext/);
+});
+
+test('DC-net grounding separates graph-specific anonymity from accountability systems', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_dc_net');
+  const context = app.getContext('What does the DC-net Python Challenge measure?');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /def adversary\(oracle\) -> int:/);
+  assert.match(doc.text, /exact success 1\/2 and unnormalized advantage 0/);
+  assert.match(doc.text, /Coalition \{B, D\}.*exact success 1 with advantage 1/s);
+  assert.match(doc.text, /eager, lazy and hybrid verification modes/);
+  assert.match(doc.text, /none of those mechanisms are inherited by the basic browser model/);
+});
+
+test('Educational RSA grounding keeps textbook equality separate from the OAEP control', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_rsa_educational');
+  const context = app.getContext('How does the Educational RSA Python Challenge compare textbook RSA and OAEP?');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /def adversary\(oracle\) -> int:/);
+  assert.match(doc.text, /win every trial/);
+  assert.match(doc.text, /expected success approximately 1\/2/);
+  assert.match(doc.text, /ciphertext variation alone is not a proof of OAEP security/);
+  assert.match(doc.text, /one fixed and three no-change findings/);
+  assert.match(doc.text, /numerical gate and cryptographic code did not change/);
+});
+
+test('Patron Shield grounding owns uniform, biased and colluding privacy games', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_patron_shield');
+  const context = app.getContext('What does the Patron Shield Challenge measure?');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /def adversary\(oracle\) -> int:/);
+  assert.match(doc.text, /exact success 1\/2 and advantage 0/);
+  assert.match(doc.text, /exact success 3\/4/);
+  assert.match(doc.text, /exact success 1/);
+  assert.match(doc.text, /replicated XOR\/subset PIR rather than Shamir secret sharing/);
+});
+
+test('Bcrypt Forge grounding scopes recovery rates and corrected work claims', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_bcrypt_forge');
+  const context = app.getContext('What does the Bcrypt Forge Python recovery game measure?');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /def recover\(oracle\) -> bytes:/);
+  assert.match(doc.text, /62\/229 targets at cost 4 and 3\/229 at cost 8/);
+  assert.match(doc.text, /Eksblowfish round count rather than generic bcrypt iterations/);
+  assert.match(doc.text, /bcryptjs 3\.0\.3/);
+  assert.match(doc.text, /timings and tuning assumptions as local/);
+  assert.match(doc.text, /does not claim that bcrypt is universally obsolete/);
+});
+
+test('ChaCha20 Stream grounding keeps nonce reuse and implementation claims scoped', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_chacha20_stream');
+  const context = app.getContext('What does the ChaCha20 Stream Python recovery game show?');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /def recover\(oracle\) -> bytes:/);
+  assert.match(doc.text, /reused-key-and-nonce game/);
+  assert.match(doc.text, /fresh-nonce control/);
+  assert.match(doc.text, /256 GiB, not 256 GB/);
+  assert.match(doc.text, /requires nonce uniqueness under a key/);
+  assert.match(doc.text, /does not establish end-to-end side-channel or fault resistance/);
+  assert.match(doc.text, /not a break of ordinary full 20-round ChaCha20/);
 });
 
 test('Phantom Vault answers keep the exact input encoding and trimming rules', () => {
