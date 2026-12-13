@@ -7,6 +7,17 @@ import { loadApp } from './app-runtime.mjs';
 const corpus = JSON.parse(readFileSync(new URL('../corpus.json', import.meta.url), 'utf8'));
 const html = process.env.COUNSEL_APP_HTML || fileURLToPath(new URL('../index.html', import.meta.url));
 
+test('Lattice Fault retrieval scopes the simulated trace and its current inputs', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const document = corpus.find((entry) => entry.id === 'demo_crypto_lab_lattice_fault');
+  const context = app.getContext('What does Lattice Fault teach?');
+  assert.ok(context.sources.find((source) => source.id === document.id)?.complete);
+  assert.match(context.text, /eight-value toy calculation.*one planted coefficient/);
+  assert.match(context.text, /does not run ML-KEM decapsulation or capture hardware measurements/);
+  assert.match(context.text, /Changing the inputs clears the earlier correlation result/);
+});
+
 test('named Key Exchange retrieval distinguishes the classroom calculation from TLS', () => {
   const app = loadApp(html);
   app.load(corpus);
