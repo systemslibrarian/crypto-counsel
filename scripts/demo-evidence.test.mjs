@@ -646,3 +646,23 @@ test('Drift Key grounding separates the measured attack from fuzzy-extractor bou
     date: '2026-12-13',
   });
 });
+
+test('Enigma Forge grounding scopes exact recovery and keeps the historical lineages distinct', () => {
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_enigma_forge');
+  const context = loadApp(html);
+  context.load(corpus);
+  const retrieved = context.getContext('What does the Enigma Forge Python Challenge recover?');
+  assert.ok(doc, 'Enigma Forge must stay in the corpus');
+  assert.ok(retrieved.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(retrieved.text.includes(doc.text));
+  assert.match(doc.text, /def recover\(oracle\) -> bytes:/);
+  assert.match(doc.text, /eligible state space has 16,224 starts and a blind baseline of 1\/16,224/);
+  assert.match(doc.text, /650 pairs in the full 17,576-state space converge/);
+  assert.match(doc.text, /measured 10\/10 for the known-good search and 0\/10 for the negative control/);
+  assert.match(doc.text, /separates reciprocity from no-self-encryption/);
+  assert.match(doc.text, /Polish bomba, Turing-Welchman Bombe and U\.S\. Navy systems/);
+  assert.deepEqual(doc.reviewed, {
+    lab_commit: '5522ede86d702c4a7d6eabe1aa6de9907a978282',
+    date: '2026-12-13',
+  });
+});
