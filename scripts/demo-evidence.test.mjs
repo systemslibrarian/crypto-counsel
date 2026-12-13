@@ -626,3 +626,23 @@ test('second Search implementation batch grounds each Challenge and accuracy cor
     assert.deepEqual(doc.reviewed, { lab_commit: commit, date: '2026-12-13' });
   }
 });
+
+test('Drift Key grounding separates the measured attack from fuzzy-extractor bounds', () => {
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_drift_key');
+  const context = loadApp(html);
+  context.load(corpus);
+  const retrieved = context.getContext('What does the Drift Key Python Challenge measure?');
+  assert.ok(doc, 'Drift Key must stay in the corpus');
+  assert.ok(retrieved.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(retrieved.text.includes(doc.text));
+  assert.match(doc.text, /def recover\(oracle\) -> bytes:/);
+  assert.match(doc.text, /independently derived success 0\.49193966417259494/);
+  assert.match(doc.text, /blind valid reading succeeds on 121 of 32,768/);
+  assert.match(doc.text, /separates the theorem's entropy-loss bound from the lab's exact product-distribution attack probability/);
+  assert.match(doc.text, /two correlated helpers require a reusable-helper model/);
+  assert.match(doc.text, /does not establish active robustness against modified helper data/);
+  assert.deepEqual(doc.reviewed, {
+    lab_commit: '50ef9ebaa7e243c5362a3d67f9591afdbe5d64a4',
+    date: '2026-12-13',
+  });
+});
