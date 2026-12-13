@@ -564,13 +564,13 @@ test('named GGH Trapdoor retrieval preserves the actual-noise qualification', ()
 
 test('second Distinguish batch grounding records each Challenge and accuracy boundary', () => {
   const expected = [
-    ['demo_crypto_lab_residue_gate', 'ae6efb40c622547f4ee8918036b2370eaf90b8c6', /canonical root-oracle query/, /no new discrepancy/],
+    ['demo_crypto_lab_residue_gate', '6b3ad530140b0bde69f6c4d37a5147470407d7df', /canonical root-oracle query/, /no new discrepancy/],
     ['demo_crypto_lab_ring_sign', 'e51c811fc1aeab6677553e5a3b18059d4544973b', /one-transcript signer ambiguity/, /conditional computational model/],
-    ['demo_crypto_lab_shadow_vault', 'eacf960050ac722d1fb72bd714e917b3ef11757f', /leaky one-byte length marker/, /passphrase meter as a heuristic/],
+    ['demo_crypto_lab_shadow_vault', 'a273636597affcc6409805ba6e99e45978666e76', /leaky one-byte length marker/, /passphrase meter as a heuristic/],
     ['demo_crypto_lab_split_point', 'a47be9d74854fb7da18bbbbee9648b32bb594231', /either one copied DPF key or both keys/, /five earlier corrections/],
     ['demo_crypto_lab_stego_suite', 'b87d1448b71713a6974e0a204972651134ab5649', /pair-count classifier/, /blocked under the five-source cap/],
     ['demo_crypto_lab_subliminal_channels', '4e8d723d521e02dc16cb3527ce8f639f9efdd407', /deterministic RFC 6979 signing/, /never mislabeled as verifier disagreement/],
-    ['demo_crypto_lab_subverted_cipher', 'be8cbbdd29652c25caea0fb00d821e2eea29715f', /outsider and the subversion-key holder/, /all-block counter uniqueness requirement/],
+    ['demo_crypto_lab_subverted_cipher', 'eef51f19f10ddbc16ea70e4b1b21c57fb2060a0d', /outsider and the subversion-key holder/, /all-block counter uniqueness requirement/],
     ['demo_crypto_lab_token_tell', '050612d6cfa7a9ab7c308355d0c875712f4e26ca', /exact 11\/12 fixture success and 5\/6 signed advantage/, /without a manifest/],
   ];
 
