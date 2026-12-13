@@ -607,3 +607,22 @@ test('first Search batch grounding records each Challenge and accuracy boundary'
     assert.deepEqual(doc.reviewed, { lab_commit: commit, date: '2026-12-13' });
   }
 });
+
+test('second Search implementation batch grounds each Challenge and accuracy correction', () => {
+  const expected = [
+    ['demo_crypto_lab_corrupted_oracle', '34e0e3f0f7e2d3aa793fa71d980b4b9215c28a49', /exact next 30-byte output/, /false claim that the same construction sits behind OpenBSD/],
+    ['demo_crypto_lab_dead_sea_cipher', 'f1fd4f11bac3f2989680d2dfb789b8a967d95685', /all 3,120 message\/key cases/, /separates the AES primitive from GCM/],
+    ['demo_crypto_lab_dedup_vault', '1c305575e7c47f367a71a90e27a8e5c572eb1e6b', /14\/40 against its exact 3\/8 prediction/, /upload timing, reference counts and deletion metadata/],
+    ['demo_crypto_lab_dkg_gate', 'f2019153e30bd3f74234d1ba9ea194edd4b7135e', /sixteen visible real subset-sum keys/, /corrects the GJKR abstraction and probability wording/],
+    ['demo_crypto_lab_drbg_arena', '1a7a896977ff45da2d12fd93df9a8be55a2028c9', /20\/20 exact predictions without reseeding and 0\/20/, /raw-source health tests from post-output statistical diagnostics/],
+  ];
+
+  for (const [id, commit, challenge, accuracy] of expected) {
+    const doc = corpus.find((entry) => entry.id === id);
+    assert.ok(doc, `${id} must stay in the corpus`);
+    assert.match(doc.text, /## Python Challenge and literature accuracy rollout/);
+    assert.match(doc.text, challenge);
+    assert.match(doc.text, accuracy);
+    assert.deepEqual(doc.reviewed, { lab_commit: commit, date: '2026-12-13' });
+  }
+});
