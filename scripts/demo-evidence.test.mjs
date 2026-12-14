@@ -832,3 +832,27 @@ test('Garbled Gate grounding scopes reused-label recovery and the corrected OT b
     date: '2026-12-14',
   });
 });
+
+test('GGH Trapdoor grounding owns mod-six recovery and the five-source accuracy boundary', () => {
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_ggh_trapdoor');
+  const context = loadApp(html);
+  context.load(corpus);
+  const retrieved = context.getContext('What does the GGH Trapdoor Python Challenge recover?');
+  assert.ok(doc, 'GGH Trapdoor must stay in the corpus');
+  assert.ok(retrieved.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(retrieved.text.includes(doc.text));
+  assert.match(doc.text, /def recover\(oracle\) -> bytes:/);
+  assert.match(doc.text, /real TypeScript `gghKeygen`, `encrypt` and `reEncryptionCheck` path/);
+  assert.match(doc.text, /one free `info\(\)` call and no hidden-oracle queries/);
+  assert.match(doc.text, /solves the row congruence modulo two and modulo three/);
+  assert.match(doc.text, /blind binary vector succeeds with probability 2\^-8/);
+  assert.match(doc.text, /On the deployed origin.*recovered 10\/10 fresh messages/);
+  assert.match(doc.text, /out-of-alphabet control recovered 0\/10/);
+  assert.match(doc.text, /four of five published challenge dimensions/);
+  assert.match(doc.text, /forgery-capable basis is not necessarily the original private basis/);
+  assert.match(doc.text, /shared-trapdoor paper does not establish security for this toy page/);
+  assert.deepEqual(doc.reviewed, {
+    lab_commit: '1d78546830324d0c6895a87e22cc5138d32592ba',
+    date: '2026-12-14',
+  });
+});
