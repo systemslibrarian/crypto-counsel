@@ -697,3 +697,23 @@ test('Entropy Collapse grounding scopes recovery to the declared weak-seed model
     date: '2026-12-13',
   });
 });
+
+test('Export Grade grounding scopes TEA1 recovery and separates the AES attack models', () => {
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_export_grade');
+  const context = loadApp(html);
+  context.load(corpus);
+  const retrieved = context.getContext('What does the Export Grade Python Challenge recover?');
+  assert.ok(doc, 'Export Grade must stay in the corpus');
+  assert.ok(retrieved.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(retrieved.text.includes(doc.text));
+  assert.match(doc.text, /def recover\(oracle\) -> bytes:/);
+  assert.match(doc.text, /fresh 32-bit TEA1 working register from a declared 256-candidate window/);
+  assert.match(doc.text, /blind-window baseline is 1\/256/);
+  assert.match(doc.text, /known-good program measured 10\/10 in the native kit and 10\/10 in the live browser/);
+  assert.match(doc.text, /full-codebook AES-128 SIM time is 2\^125\.31, a 2\.69-bit advantage/);
+  assert.match(doc.text, /passive candidate validation needs the public frame plus enough known plaintext and ciphertext/);
+  assert.deepEqual(doc.reviewed, {
+    lab_commit: 'bbb63cbe9f572d56ae8d809e3ad4d20a099451a9',
+    date: '2026-12-13',
+  });
+});
