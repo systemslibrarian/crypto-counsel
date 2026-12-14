@@ -852,7 +852,7 @@ test('GGH Trapdoor grounding owns mod-six recovery and the five-source accuracy 
   assert.match(doc.text, /forgery-capable basis is not necessarily the original private basis/);
   assert.match(doc.text, /shared-trapdoor paper does not establish security for this toy page/);
   assert.deepEqual(doc.reviewed, {
-    lab_commit: '1d78546830324d0c6895a87e22cc5138d32592ba',
+    lab_commit: '1f2d3ab4483fe7a8e0a66869436240f3dda19c5c',
     date: '2026-12-14',
   });
 });
