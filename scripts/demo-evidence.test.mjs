@@ -882,3 +882,31 @@ test('Ghost Commit grounding owns reachable-history recovery and the revocation 
     date: '2026-12-14',
   });
 });
+
+test('Glass Box grounding owns production-trace DCA recovery and the five-source boundary', () => {
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_glass_box');
+  const context = loadApp(html);
+  context.load(corpus);
+  const retrieved = context.getContext('What does the Glass Box Python Challenge recover?');
+  assert.ok(doc, 'Glass Box must stay in the corpus');
+  assert.ok(retrieved.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(retrieved.text.includes(doc.text));
+  assert.match(doc.text, /def recover\(oracle\) -> bytes:/);
+  assert.match(doc.text, /fresh AES-128 key and fresh internal encodings/);
+  assert.match(doc.text, /authoritative Chow-style table network/);
+  assert.match(doc.text, /free `info\(\)` call declares the 256-trace budget/);
+  assert.match(doc.text, /returns two packed bytes/);
+  assert.match(doc.text, /absolute difference of the two means/);
+  assert.match(doc.text, /two fresh, withheld AES plaintext\/ciphertext pairs/);
+  assert.match(doc.text, /reviewed strict-winner margin/);
+  assert.match(doc.text, /recovered 10\/10 fresh keys/);
+  assert.match(doc.text, /fixed-key control recovered 0\/10/);
+  assert.match(doc.text, /blind key succeeds with probability 2\^-128/);
+  assert.match(doc.text, /0 fixed, 0 blocked and 5 no-change findings/);
+  assert.match(doc.text, /does not claim that DCA breaks every white-box design/);
+  assert.match(doc.text, /implements only BGE step A1/);
+  assert.deepEqual(doc.reviewed, {
+    lab_commit: 'e9124c0758e4947ae1c0b45f3a4f41d6773dbb72',
+    date: '2026-12-14',
+  });
+});
