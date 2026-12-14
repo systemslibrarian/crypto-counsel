@@ -800,3 +800,25 @@ test('Function Key grounding scopes authorized vector recovery and the five-sour
     date: '2026-12-14',
   });
 });
+
+test('Garbled Gate grounding scopes reused-label recovery and the corrected OT boundary', () => {
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_garbled_gate');
+  const context = loadApp(html);
+  context.load(corpus);
+  const retrieved = context.getContext('What does the Garbled Gate Python Challenge recover?');
+  assert.ok(doc, 'Garbled Gate must stay in the corpus');
+  assert.ok(retrieved.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(retrieved.text.includes(doc.text));
+  assert.match(doc.text, /def recover\(oracle\) -> bytes:/);
+  assert.match(doc.text, /one fresh garbled AND gate/);
+  assert.match(doc.text, /real TypeScript `evaluateAndGateDemo` path/);
+  assert.match(doc.text, /complete two-input transcript/);
+  assert.match(doc.text, /recovered 10\/10 fresh hidden bits on the deployed origin/);
+  assert.match(doc.text, /no-query fixed-zero control recovered 0\/10/);
+  assert.match(doc.text, /withdraws the proceedings version's UC-security claim/);
+  assert.match(doc.text, /not a break of fresh single-use garbling/);
+  assert.deepEqual(doc.reviewed, {
+    lab_commit: '085d6d9aacdc98518b6968992bc1ccebfb4862c7',
+    date: '2026-12-14',
+  });
+});
