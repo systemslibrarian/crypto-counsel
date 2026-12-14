@@ -717,3 +717,23 @@ test('Export Grade grounding scopes TEA1 recovery and separates the AES attack m
     date: '2026-12-13',
   });
 });
+
+test('Factor Forge grounding scopes weak-semiprime recovery and its source boundaries', () => {
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_factor_forge');
+  const context = loadApp(html);
+  context.load(corpus);
+  const retrieved = context.getContext('What does the Factor Forge Python Challenge recover?');
+  assert.ok(doc, 'Factor Forge must stay in the corpus');
+  assert.ok(retrieved.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(retrieved.text.includes(doc.text));
+  assert.match(doc.text, /def recover\(oracle\) -> tuple\[bytes, bytes\]:/);
+  assert.match(doc.text, /fresh 48-bit teaching semiprime/);
+  assert.match(doc.text, /independently prime and their product is N/);
+  assert.match(doc.text, /recovered 10\/10 fresh targets in the accepted live run/);
+  assert.match(doc.text, /five no-change findings/);
+  assert.match(doc.text, /not evidence that general production RSA is broken/);
+  assert.deepEqual(doc.reviewed, {
+    lab_commit: '5865f731ebda14d4c5382ff5f6565e10c32e9fd1',
+    date: '2026-12-14',
+  });
+});
