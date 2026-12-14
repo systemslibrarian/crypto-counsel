@@ -856,3 +856,29 @@ test('GGH Trapdoor grounding owns mod-six recovery and the five-source accuracy 
     date: '2026-12-14',
   });
 });
+
+test('Ghost Commit grounding owns reachable-history recovery and the revocation boundary', () => {
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_ghost_commit');
+  const context = loadApp(html);
+  context.load(corpus);
+  const retrieved = context.getContext('What does the Ghost Commit Python Challenge recover?');
+  assert.ok(doc, 'Ghost Commit must stay in the corpus');
+  assert.ok(retrieved.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(retrieved.text.includes(doc.text));
+  assert.match(doc.text, /def recover\(oracle\) -> bytes:/);
+  assert.match(doc.text, /fresh 96-bit lowercase-hex credential suffix/);
+  assert.match(doc.text, /real Git commit, tree and blob objects/);
+  assert.match(doc.text, /one `info\(\)` call, six `commit\(oid\)` calls and 48 combined/);
+  assert.match(doc.text, /capability-bound parent, tree and blob links/);
+  assert.match(doc.text, /exact credential bytes, a matching reachable non-HEAD history finding and a clean HEAD-only scan/);
+  assert.match(doc.text, /recovered 10\/10 fresh repositories/);
+  assert.match(doc.text, /fixed blind-suffix control recovered 0\/10/);
+  assert.match(doc.text, /blind suffix succeeds with probability 2\^-96/);
+  assert.match(doc.text, /0 fixed, 0 blocked and 5 no-change findings/);
+  assert.match(doc.text, /not a hash collision or preimage attack/);
+  assert.match(doc.text, /does not recall copies or revoke the exposed credential/);
+  assert.deepEqual(doc.reviewed, {
+    lab_commit: '1fe6ef2a12a8b3a66aee61d00c701fb4488a4f6d',
+    date: '2026-12-14',
+  });
+});
