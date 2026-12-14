@@ -677,3 +677,23 @@ test('Enigma Forge grounding scopes exact recovery and keeps the historical line
     date: '2026-12-13',
   });
 });
+
+test('Entropy Collapse grounding scopes recovery to the declared weak-seed model', () => {
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_entropy_collapse');
+  const context = loadApp(html);
+  context.load(corpus);
+  const retrieved = context.getContext('What does the Entropy Collapse Python Challenge recover?');
+  assert.ok(doc, 'Entropy Collapse must stay in the corpus');
+  assert.ok(retrieved.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(retrieved.text.includes(doc.text));
+  assert.match(doc.text, /def recover\(oracle\) -> bytes:/);
+  assert.match(doc.text, /twelve-bit boot-seed model/);
+  assert.match(doc.text, /known-good program measured 10\/10 in the native kit and 10\/10 in the live browser/);
+  assert.match(doc.text, /blind candidate index has baseline 1\/4,096/);
+  assert.match(doc.text, /not a weakness in SHA-256, HMAC or a correctly seeded HMAC_DRBG/);
+  assert.match(doc.text, /distinguishes the 4,096-candidate classroom model from a claim about source min-entropy/);
+  assert.deepEqual(doc.reviewed, {
+    lab_commit: '72ec9a1d3a08668de622a35c701628c294418167',
+    date: '2026-12-13',
+  });
+});
