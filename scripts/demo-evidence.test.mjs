@@ -778,3 +778,25 @@ test('FROST grounding scopes three-session share recovery and the source-cap bou
     date: '2026-12-14',
   });
 });
+
+test('Function Key grounding scopes authorized vector recovery and the five-source accuracy close', () => {
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_function_key');
+  const context = loadApp(html);
+  context.load(corpus);
+  const retrieved = context.getContext('What does the Function Key Python Challenge recover?');
+  assert.ok(doc, 'Function Key must stay in the corpus');
+  assert.ok(retrieved.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(retrieved.text.includes(doc.text));
+  assert.match(doc.text, /def recover\(oracle\) -> bytes:/);
+  assert.match(doc.text, /fresh four-coordinate hidden vector/);
+  assert.match(doc.text, /invalid and duplicate requests consume budget/);
+  assert.match(doc.text, /real TypeScript `keyDer` and `decrypt` path/);
+  assert.match(doc.text, /recovered 10\/10 fresh vectors in the accepted live run/);
+  assert.match(doc.text, /fixed all-zero control recovered 0\/10/);
+  assert.match(doc.text, /not an attack on ABDP15 or evidence that functional encryption is broken/);
+  assert.match(doc.text, /accuracy pass closed 0 fixed, 0 blocked and 5 no-change findings/);
+  assert.deepEqual(doc.reviewed, {
+    lab_commit: '594526db485501ab73d36ced551bdadab6dfd59c',
+    date: '2026-12-14',
+  });
+});
