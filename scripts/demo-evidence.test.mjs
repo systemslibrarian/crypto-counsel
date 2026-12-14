@@ -757,3 +757,24 @@ test('Feistel Forge grounding scopes reduced 2DES recovery and its theorem bound
     date: '2026-12-14',
   });
 });
+
+test('FROST grounding scopes three-session share recovery and the source-cap boundary', () => {
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_frost_threshold');
+  const context = loadApp(html);
+  context.load(corpus);
+  const retrieved = context.getContext('What does the FROST Threshold Python Challenge recover?');
+  assert.ok(doc, 'FROST Threshold must stay in the corpus');
+  assert.ok(retrieved.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(retrieved.text.includes(doc.text));
+  assert.match(doc.text, /def recover\(oracle\) -> bytes:/);
+  assert.match(doc.text, /fresh 3-of-5 Shamir group/);
+  assert.match(doc.text, /three non-singular response transcripts/);
+  assert.match(doc.text, /multiplies the answer by the Ed25519 base point/);
+  assert.match(doc.text, /recovered 10\/10 fresh targets in the accepted live run/);
+  assert.match(doc.text, /all-zero control recovered 0\/10/);
+  assert.match(doc.text, /five-source cap leaves the broader accountable-threshold BLS and adaptive-corruption research claim families outside/);
+  assert.deepEqual(doc.reviewed, {
+    lab_commit: 'ea155e6185eeaa971f408ed8a92c7ec36169513d',
+    date: '2026-12-14',
+  });
+});
