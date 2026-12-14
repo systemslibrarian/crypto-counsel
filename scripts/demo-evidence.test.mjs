@@ -737,3 +737,23 @@ test('Factor Forge grounding scopes weak-semiprime recovery and its source bound
     date: '2026-12-14',
   });
 });
+
+test('Feistel Forge grounding scopes reduced 2DES recovery and its theorem boundaries', () => {
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_feistel_forge');
+  const context = loadApp(html);
+  context.load(corpus);
+  const retrieved = context.getContext('What does the Feistel Forge Python Challenge recover?');
+  assert.ok(doc, 'Feistel Forge must stay in the corpus');
+  assert.ok(retrieved.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(retrieved.text.includes(doc.text));
+  assert.match(doc.text, /def recover\(oracle\) -> bytes:/);
+  assert.match(doc.text, /two fresh eight-bit DES key indices/);
+  assert.match(doc.text, /requires both ciphertexts to match/);
+  assert.match(doc.text, /recovered 10\/10 fresh targets in the accepted live run/);
+  assert.match(doc.text, /four no-change findings/);
+  assert.match(doc.text, /not evidence that full-width DES keys can be recovered/);
+  assert.deepEqual(doc.reviewed, {
+    lab_commit: '89ccec8c05a4b5d49ea2b7cdacec61028c46f11a',
+    date: '2026-12-14',
+  });
+});
