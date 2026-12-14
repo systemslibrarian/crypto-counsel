@@ -910,3 +910,31 @@ test('Glass Box grounding owns production-trace DCA recovery and the five-source
     date: '2026-12-14',
   });
 });
+
+test('Good Randomness grounding owns PIN recovery and the output-versus-seed boundary', () => {
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_good_randomness');
+  const context = loadApp(html);
+  context.load(corpus);
+  const retrieved = context.getContext('What does the Good Randomness Python Challenge recover?');
+  assert.ok(doc, 'Good Randomness must stay in the corpus');
+  assert.ok(retrieved.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(retrieved.text.includes(doc.text));
+  assert.match(doc.text, /def recover\(oracle\) -> bytes:/);
+  assert.match(doc.text, /fresh uniformly sampled four-digit PIN/);
+  assert.match(doc.text, /fresh public 12-byte nonce/);
+  assert.match(doc.text, /real lab ChaCha20 implementation/);
+  assert.match(doc.text, /One free `info\(\)` call/);
+  assert.match(doc.text, /10,000-candidate budget/);
+  assert.match(doc.text, /one to 256 candidates per `derive\(pins\)` call/);
+  assert.match(doc.text, /exact four ASCII decimal bytes/);
+  assert.match(doc.text, /independently reproduces all 32 observed bytes/);
+  assert.match(doc.text, /recovered 3\/3 native and 10\/10 live/);
+  assert.match(doc.text, /blind PIN baseline is 1\/10,000/);
+  assert.match(doc.text, /0 fixed, 0 blocked and 5 no-change findings/);
+  assert.match(doc.text, /visual randomness tests do not establish seed strength/);
+  assert.match(doc.text, /fixed nonce makes the toy mapping reproducible/);
+  assert.deepEqual(doc.reviewed, {
+    lab_commit: 'c2e040d1ca2bfb03fb94c1040cb3869890649278',
+    date: '2026-12-14',
+  });
+});
