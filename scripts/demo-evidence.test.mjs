@@ -139,6 +139,16 @@ test('named PAKE Gate retrieval distinguishes the effects of SRP verifier exposu
   assert.match(document.text, /does not let someone log in as the client to the legitimate server/);
 });
 
+test('JWT Forge retrieval distinguishes unsecured JWS from signature verification', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const context = app.getContext('What does JWT Forge teach about unsecured JWS and its verifier policy?');
+  assert.ok(context.sources.some(source => source.id === 'demo_crypto_lab_jwt_forge' && source.complete));
+  assert.match(context.text, /The `none` identifier marks an unsecured JWS with no signature or MAC to verify/);
+  assert.match(context.text, /switch between the Hardened demo and Vulnerable verifiers/);
+  assert.match(context.text, /Issuer, audience, token type, replay and authorization checks are outside the lesson/);
+});
+
 test('source chips cite the actual README, algorithm category and standalone demo', () => {
   const app = loadApp(html);
   app.load(corpus);
