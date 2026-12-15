@@ -88,6 +88,9 @@ test('named Syndrome Hints retrieval scopes exact hints to nonzero positions', (
   assert.ok(context.text.includes(doc.text));
   assert.match(doc.text, /reading w arbitrary positions can leave support unknown/);
   assert.match(doc.text, /A separate panel models information about a block's weight/);
+  assert.match(context.text, /toy errors of weights 3 and 6 need three and six exact support hints/);
+  assert.match(context.text, /does not rank HQC and Classic McEliece/);
+  assert.doesNotMatch(context.text, /low-weight schemes are more hint-fragile/);
 });
 
 test('named Protocol Checker retrieval distinguishes exhaustion and the search cap', () => {
