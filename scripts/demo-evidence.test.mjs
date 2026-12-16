@@ -584,6 +584,8 @@ test('named GGH Trapdoor retrieval preserves the actual-noise qualification', ()
   assert.ok(context.text.includes(doc.text));
   assert.match(context.text, /uniform draw can still contain only ±3/);
   assert.match(context.text, /Use the displayed error vector to decide/);
+  assert.match(context.text, /original GGH paper evaluates round-off at dimensions 80–160/);
+  assert.match(context.text, /published Internet challenges used dimensions 200–400 and fixed the error magnitude at 3/);
 });
 
 test('second Distinguish batch grounding records each Challenge and accuracy boundary', () => {
