@@ -615,7 +615,10 @@ test('first Search batch grounding records each Challenge and accuracy boundary'
     ['demo_crypto_lab_aes_anatomy', 'd9c6a8c25c81d4cbe41506683cf9c2e57df3b981', /late-round chosen-location fault oracle/, /TLS RFC 9846 and July 2026 modified-seven-round claim families/],
     ['demo_crypto_lab_air_stream', '231f9d8837aec177a13a25a6eea2fb09848cb7ff', /exact 32-byte target/, /KAT agreement is not a constant-time result/],
     ['demo_crypto_lab_ascon', '318abe3e5a90fb9690a357fb9d66ed49e3e3ec9e', /reused Ascon first-block mask/, /removed universal .* figures and the “Smallest” superlative/],
-    ['demo_crypto_lab_attribute_gate', '8059e5d460599ee4fca3a838f427463b5cbc4329', /strongest Bob\/Eve splice measured 0\/10/, /48-character parser rule/],
+    // Re-reviewed 2026-12-17 at the commit that added Exhibits 12-14; the
+    // Challenge and accuracy text this batch grounded is unchanged and still
+    // asserted below, so only the review pin moves.
+    ['demo_crypto_lab_attribute_gate', 'dfdffb460f3d97c60915421cd097bf254d679283', /strongest Bob\/Eve splice measured 0\/10/, /48-character parser rule/, '2026-12-17'],
     ['demo_crypto_lab_babel_hash', 'd5891c2d1544b405a3ac80de729c39500df6f612', /prefix-MAC length-extension programs measured 10\/10/, /BLAKE3 tree\/XOF and Grover sources/],
     ['demo_crypto_lab_biham_lens', 'b2738c35846670927b809fb0a5d806d654fa9ce9', /explicit eligible-key distribution/, /211 of 2,000 keys/],
     ['demo_crypto_lab_bitcoin_wallet', '241d1bfd4dfae56700549d8249fdb672b193fe05', /different checksum-valid final word/, /non-hardened child private key/],
@@ -624,13 +627,13 @@ test('first Search batch grounding records each Challenge and accuracy boundary'
     ['demo_crypto_lab_cold_boot', '30e041ad20d09ce1e96ab088741111be6586082b', /independently decayed 176-byte expanded-key image/, /sleep and hibernation separately/],
   ];
 
-  for (const [id, commit, challenge, accuracy] of expected) {
+  for (const [id, commit, challenge, accuracy, date = '2026-12-13'] of expected) {
     const doc = corpus.find((entry) => entry.id === id);
     assert.ok(doc, `${id} must stay in the corpus`);
     assert.match(doc.text, /## Python Challenge and literature accuracy rollout/);
     assert.match(doc.text, challenge);
     assert.match(doc.text, accuracy);
-    assert.deepEqual(doc.reviewed, { lab_commit: commit, date: '2026-12-13' });
+    assert.deepEqual(doc.reviewed, { lab_commit: commit, date });
   }
 });
 
