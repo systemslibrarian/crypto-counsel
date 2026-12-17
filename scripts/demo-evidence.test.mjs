@@ -998,7 +998,7 @@ test('Honey Encryption grounding owns the one-known-pair recovery boundary', () 
   assert.match(doc.text, /repeated-use security does not follow automatically/);
   assert.match(doc.text, /Password-policy measurements are context rather than a honey-encryption theorem/);
   assert.deepEqual(doc.reviewed, {
-    lab_commit: '8a8948b61cb7797c4a080a09b6939a4a4e8c9772',
+    lab_commit: '4cc8c5d7105130c5c91c17b781adc36a0805ae73',
     date: '2026-12-16',
   });
 });
