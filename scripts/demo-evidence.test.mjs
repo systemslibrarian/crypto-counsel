@@ -943,3 +943,31 @@ test('Good Randomness grounding owns PIN recovery and the output-versus-seed bou
     date: '2026-12-14',
   });
 });
+
+test('Hash Zoo grounding owns the one-inverse free-start preimage boundary', () => {
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_hash_zoo');
+  const context = loadApp(html);
+  context.load(corpus);
+  const retrieved = context.getContext('What does the Hash Zoo Python Challenge recover?');
+  assert.ok(doc, 'Hash Zoo must stay in the corpus');
+  assert.ok(retrieved.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(retrieved.text.includes(doc.text));
+  assert.match(doc.text, /def recover\(oracle\) -> bytes:/);
+  assert.match(doc.text, /fresh public 16-byte AES message-key/);
+  assert.match(doc.text, /fresh hidden non-zero 16-byte chaining input/);
+  assert.match(doc.text, /call `info\(\)` exactly once/);
+  assert.match(doc.text, /call `inverse\(block\)` exactly once/);
+  assert.match(doc.text, /return exactly 16 raw bytes/);
+  assert.match(doc.text, /independently re-encrypts it to reproduce the target/);
+  assert.match(doc.text, /restores Davies–Meyer feed-forward to require a strict mismatch/);
+  assert.match(doc.text, /recovered 3\/3 native and 10\/10 production-browser trials/);
+  assert.match(doc.text, /success probability 1\/\(2\^128−1\)/);
+  assert.match(doc.text, /0 fixed, 0 blocked and 5 no-change findings/);
+  assert.match(doc.text, /fixes 1,024-byte internal chunks independently of application update calls/);
+  assert.match(doc.text, /not automatically reachable from a prescribed IV/);
+  assert.match(doc.text, /do not claim a general AES inversion/);
+  assert.deepEqual(doc.reviewed, {
+    lab_commit: '71a2c1fefda7f38e1c246cdeb3028b4ac930c7ad',
+    date: '2026-12-16',
+  });
+});
