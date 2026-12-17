@@ -971,3 +971,34 @@ test('Hash Zoo grounding owns the one-inverse free-start preimage boundary', () 
     date: '2026-12-16',
   });
 });
+
+test('Honey Encryption grounding owns the one-known-pair recovery boundary', () => {
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_honey_encryption');
+  const context = loadApp(html);
+  context.load(corpus);
+  const retrieved = context.getContext('What does the Honey Encryption Python Challenge recover?');
+  assert.ok(doc, 'Honey Encryption must stay in the corpus');
+  assert.ok(retrieved.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(retrieved.text.includes(doc.text));
+  assert.match(doc.text, /def recover\(oracle\) -> bytes:/);
+  assert.match(doc.text, /fresh uniformly chosen password from a 32-password dictionary/);
+  assert.match(doc.text, /fresh known card and target card/);
+  assert.match(doc.text, /fresh DTE seeds and salts/);
+  assert.match(doc.text, /must be called exactly once/);
+  assert.match(doc.text, /aligned plausible candidates/);
+  assert.match(doc.text, /calls `decrypt\(password\)` exactly once/);
+  assert.match(doc.text, /returns exactly 16 ASCII decimal bytes/);
+  assert.match(doc.text, /independent decryption of both the known and target ciphertexts/);
+  assert.match(doc.text, /Luhn validity alone is not success/);
+  assert.match(doc.text, /baseline 1\/32/);
+  assert.match(doc.text, /3\/3 native and 10\/10 production-browser trials/);
+  assert.match(doc.text, /All 17 Challenge mutations and 9 retained lab mutations were killed/);
+  assert.match(doc.text, /0 fixed, 0 blocked and 5 no-change findings/);
+  assert.match(doc.text, /uniform account distribution and independent messages/);
+  assert.match(doc.text, /repeated-use security does not follow automatically/);
+  assert.match(doc.text, /Password-policy measurements are context rather than a honey-encryption theorem/);
+  assert.deepEqual(doc.reviewed, {
+    lab_commit: '8a8948b61cb7797c4a080a09b6939a4a4e8c9772',
+    date: '2026-12-16',
+  });
+});
