@@ -1005,3 +1005,33 @@ test('Honey Encryption grounding owns the one-known-pair recovery boundary', () 
     date: '2026-12-16',
   });
 });
+
+test('HPKE Envelope grounding owns the compromised-recipient Auth forgery boundary', () => {
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_hpke_envelope');
+  const context = loadApp(html);
+  context.load(corpus);
+  const retrieved = context.getContext('What does the HPKE Envelope Python Challenge forge?');
+  assert.ok(doc, 'HPKE Envelope must stay in the corpus');
+  assert.ok(retrieved.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(retrieved.text.includes(doc.text));
+  assert.match(doc.text, /def forge\(oracle\) -> tuple\[bytes, bytes\]:/);
+  assert.match(doc.text, /fresh sender and recipient X25519 keys/);
+  assert.match(doc.text, /must be called exactly once/);
+  assert.match(doc.text, /compromised `skR`, public `pkR` and `pkS`/);
+  assert.match(doc.text, /never exposes `skS`/);
+  assert.match(doc.text, /exactly 11 bounded primitive calls/);
+  assert.match(doc.text, /authoritative RFC 9180 `SetupAuthR` and `Open` path/);
+  assert.match(doc.text, /exact chosen plaintext/);
+  assert.match(doc.text, /3\/3 native and 10\/10 production-browser forgeries/);
+  assert.match(doc.text, /random-tag control measured 0\/10/);
+  assert.match(doc.text, /`2\^-128` AES-GCM tag baseline/);
+  assert.match(doc.text, /All 23 Challenge mutations and 19 retained Sign-then-Encrypt mutations were killed/);
+  assert.match(doc.text, /0 fixed, 0 blocked and 5 no-change findings/);
+  assert.match(doc.text, /recipient-compromise KCI boundary/);
+  assert.match(doc.text, /do not add replay protection or establish general side-channel resilience/);
+  assert.match(doc.text, /not claimed as a proof of this lab’s bespoke bounded profile/);
+  assert.deepEqual(doc.reviewed, {
+    lab_commit: '902af90dea7a456062026e88b9670a39604175aa',
+    date: '2026-12-17',
+  });
+});
