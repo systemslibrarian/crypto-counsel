@@ -1051,5 +1051,5 @@ test('HQC Timing grounding scopes exact support recovery to its synthetic model'
   assert.match(doc.text, /constant-time control removes the modeled weight-dependent term/);
   assert.match(doc.text, /Neither exercise implements historical HQC ciphertexts/);
   assert.match(doc.text, /5,441 decoding requests/);
-  assert.equal(doc.reviewed?.lab_commit, '8ececde9d2c2ddb1fffefac2893115c830b7c09d');
+  assert.equal(doc.reviewed?.lab_commit, 'be31f1992c6e75ce551aa660dcba99538e72e211');
 });
