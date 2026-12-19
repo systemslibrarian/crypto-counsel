@@ -1035,3 +1035,21 @@ test('HPKE Envelope grounding owns the compromised-recipient Auth forgery bounda
     date: '2026-12-17',
   });
 });
+
+test('HQC Timing grounding scopes exact support recovery to its synthetic model', () => {
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_hqc_timing');
+  const context = loadApp(html);
+  context.load(corpus);
+  const retrieved = context.getContext('What does the HQC Timing Python Challenge recover?');
+  assert.ok(doc, 'HQC Timing must stay in the corpus');
+  assert.ok(retrieved.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(retrieved.text.includes(doc.text));
+  assert.match(doc.text, /def recover\(oracle\) -> bytes/);
+  assert.match(doc.text, /four-of-sixteen secret support/);
+  assert.match(doc.text, /256-query plan/);
+  assert.match(doc.text, /probability 1\/1,820/);
+  assert.match(doc.text, /constant-time control removes the modeled weight-dependent term/);
+  assert.match(doc.text, /Neither exercise implements historical HQC ciphertexts/);
+  assert.match(doc.text, /5,441 decoding requests/);
+  assert.equal(doc.reviewed?.lab_commit, 'b92774077a74d5d90652aae13ed1b044a88bb718');
+});
