@@ -203,7 +203,8 @@ test('Shelf Oracle retrieval scopes the direct scan and security comparison', ()
   const context = app.getContext('What does Shelf Oracle teach?');
   assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
   assert.ok(context.text.includes(doc.text));
-  assert.match(doc.text, /Its full scan is a property of this construction/);
+  assert.match(doc.text, /one encrypted selector per record on the current shelf\. The default shelf has 64 records/);
+  assert.match(doc.text, /compressed BFV exercise always scans its own fixed 64-record catalog/);
   assert.match(doc.text, /probes eight records online after client-specific setup/);
   assert.match(doc.text, /The table uses a different error distribution/);
   assert.match(doc.text, /makes no 128-bit security claim/);
