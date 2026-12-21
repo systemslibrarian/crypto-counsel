@@ -1054,3 +1054,15 @@ test('HQC Timing grounding scopes exact support recovery to its synthetic model'
   assert.match(doc.text, /5,441 decoding requests/);
   assert.equal(doc.reviewed?.lab_commit, 'be31f1992c6e75ce551aa660dcba99538e72e211');
 });
+
+test('BIKE comparison distinguishes FIPS 203 from HQC selection', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const context = app.getContext('Is BIKE a standardized KEM, or should I use ML-KEM or HQC?');
+  assert.ok(context.sources.some((source) => source.id === 'bike'));
+  const bike = corpus.find((entry) => entry.id === 'bike');
+  const hqc = corpus.find((entry) => entry.id === 'hqc');
+  assert.match(bike.text, /ML-KEM is standardized in FIPS 203\. HQC was selected for standardization and has no published NIST standard yet\./);
+  assert.match(hqc.text, /Status: Selected by NIST, standard in development/);
+  assert.doesNotMatch(context.text, /HQC for standardized deployments/);
+});
