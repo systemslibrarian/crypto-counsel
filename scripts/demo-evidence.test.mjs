@@ -7,6 +7,21 @@ import { loadApp } from './app-runtime.mjs';
 const corpus = JSON.parse(readFileSync(new URL('../corpus.json', import.meta.url), 'utf8'));
 const html = process.env.COUNSEL_APP_HTML || fileURLToPath(new URL('../index.html', import.meta.url));
 
+test('Shelf Oracle retrieval distinguishes the private-retrieval routes and noise readbacks', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_shelf_oracle');
+  const context = app.getContext('How does Shelf Oracle compare one-server and two-server PIR, SealPIR, and the noise margin?');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /downloading the whole database is the single-server information-theoretic baseline/);
+  assert.match(doc.text, /two-server XOR route assumes uniform masks and non-collusion/);
+  assert.match(doc.text, /direct BFV route uploads one encrypted selector per record/);
+  assert.match(doc.text, /compressed BFV route reduces the number of uploaded ciphertexts and still scans its fixed shelf/);
+  assert.match(doc.text, /nonpositive measured margin removes the strict rounding guarantee/);
+  assert.match(doc.text, /checks the decoded bytes separately/);
+});
+
 test('PAKE Gate retrieval separates the classroom SRP profile from its RFC references', () => {
   const app = loadApp(html);
   app.load(corpus);
