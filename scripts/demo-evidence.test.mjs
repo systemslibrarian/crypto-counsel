@@ -7,6 +7,19 @@ import { loadApp } from './app-runtime.mjs';
 const corpus = JSON.parse(readFileSync(new URL('../corpus.json', import.meta.url), 'utf8'));
 const html = process.env.COUNSEL_APP_HTML || fileURLToPath(new URL('../index.html', import.meta.url));
 
+test('X3DH Wire retrieval names XEdDSA, optional prekey and classroom AEAD scope', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_x3dh_wire');
+  const context = app.getContext('What does X3DH Wire teach about the signed prekey and initial message?');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /XEdDSA verifies the signed prekey against the X25519 identity key in the offered bundle/);
+  assert.match(doc.text, /Identifying Bob requires an independently trusted identity-key comparison/);
+  assert.match(doc.text, /three required Diffie–Hellman outputs and a fourth only when the one-time prekey is used/);
+  assert.match(doc.text, /the classroom AES-GCM call omits the encoded identity keys as associated data/);
+});
+
 test('SPHINCS+ Ledger retrieval distinguishes signed message bytes from the collection', () => {
   const app = loadApp(html);
   app.load(corpus);
