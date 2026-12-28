@@ -253,6 +253,21 @@ test('the LMS and HSS algorithm entry distinguishes interoperability from signin
   assert.doesNotMatch(doc.text, /Levinshtein/);
 });
 
+test('the HQC reference distinguishes selection and assumption diversity from a security guarantee', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const context = app.getContext('Why did NIST select the code-based HQC key-encapsulation mechanism?');
+  const doc = corpus.find(entry => entry.id === 'hqc');
+  assert.ok(context.sources.find(source => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /selected HQC for standardization on March 11, 2025/);
+  assert.match(doc.text, /standard as forthcoming/);
+  assert.match(doc.text, /diversifies the assumptions/);
+  assert.match(doc.text, /does not establish that HQC stays secure under every advance/);
+  assert.match(doc.text, /named parameter sets, the encoded objects being compared and the measurement context/);
+  assert.doesNotMatch(doc.text, /If lattice problems are broken, HQC remains secure/);
+});
+
 test('the OT Extension entry scopes setup assumptions and the receiver byte counter', () => {
   const app = loadApp(html);
   app.load(corpus);
