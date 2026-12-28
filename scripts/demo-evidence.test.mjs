@@ -237,6 +237,21 @@ test('named SPDZ Forge retrieval scopes authentication and abort', () => {
   assert.match(doc.text, /knows one operand can infer the other/);
 });
 
+test('the SPDZ algorithm entry separates online security from preprocessing', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const context = app.getContext('What preprocessing and security guarantees does SPDZ use?');
+  const doc = corpus.find((entry) => entry.id === 'spdz');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /no single bit-strength rating across variants/);
+  assert.match(doc.text, /online phase assumes correct, authenticated preprocessing material/);
+  assert.match(doc.text, /original preprocessing uses somewhat homomorphic encryption/);
+  assert.match(doc.text, /MASCOT is a later variant with oblivious-transfer-based preprocessing/);
+  assert.match(doc.text, /Reject a candidate output after a failed authentication check/);
+  assert.doesNotMatch(doc.text, /Security Bits:/);
+});
+
 test('named SPAKE Gate retrieval distinguishes completed exchanges, exposed roles, and dictionary limits', () => {
   const app = loadApp(html);
   app.load(corpus);
