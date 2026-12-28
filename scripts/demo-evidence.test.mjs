@@ -7,6 +7,20 @@ import { loadApp } from './app-runtime.mjs';
 const corpus = JSON.parse(readFileSync(new URL('../corpus.json', import.meta.url), 'utf8'));
 const html = process.env.COUNSEL_APP_HTML || fileURLToPath(new URL('../index.html', import.meta.url));
 
+test('Falcon Seal retrieval distinguishes valid signature bytes from signer identity', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_falcon_seal');
+  const context = app.getContext('What does Falcon Seal verification establish about the message and who signed it?');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /the exact message verifies under the supplied public key/);
+  assert.match(doc.text, /Identifying the signer requires a trusted association between that key and the signer/);
+  assert.match(doc.text, /Layer A's pasted JSON contains its own public key/);
+  assert.match(doc.text, /Its illustrative pass establishes neither authorship nor possession of a private key/);
+  assert.match(doc.text, /Layer C is the real Falcon-1024 reference implementation compiled to WebAssembly/);
+});
+
 test('Shelf Oracle retrieval distinguishes the private-retrieval routes and noise readbacks', () => {
   const app = loadApp(html);
   app.load(corpus);
