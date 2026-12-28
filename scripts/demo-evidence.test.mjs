@@ -62,6 +62,10 @@ test('named Search Vault retrieval preserves the limits of observable leakage', 
   assert.match(doc.text, /can fit the same observations even with exact background statistics/);
   assert.match(doc.text, /does not measure a realistic error range/);
   assert.match(doc.text, /does not measure a plaintext baseline/);
+  assert.match(context.text, /each posting is sealed with AES-256-GCM and binds its index address as associated data/);
+  assert.match(context.text, /Document bodies use a separate per-document key without that posting address/);
+  assert.match(context.text, /one probe per matching posting plus a final miss/);
+  assert.match(context.text, /FHE cost depends on the chosen computation, workload and parameters/);
 });
 
 test('named Rekey Relay retrieval scopes the classroom adaptation and rotation', () => {
