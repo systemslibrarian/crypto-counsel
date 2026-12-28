@@ -6,6 +6,7 @@ import { loadApp } from './app-runtime.mjs';
 
 const corpus = JSON.parse(readFileSync(new URL('../corpus.json', import.meta.url), 'utf8'));
 const html = process.env.COUNSEL_APP_HTML || fileURLToPath(new URL('../index.html', import.meta.url));
+const algorithmMirror = readFileSync(new URL('../algorithms.ts', import.meta.url), 'utf8');
 
 test('Search Vault retrieval distinguishes the search token from decryption keys', () => {
   const app = loadApp(html);
@@ -1452,4 +1453,7 @@ test('AES-CMAC reference states NIST Appendix B per-key message-span limits', ()
   assert.match(doc.text, /higher confidence, it recommends measuring the total message span in blocks and limiting that span to no more than 2\^48 blocks/);
   assert.match(doc.text, /counting all implementations that share the key/);
   assert.doesNotMatch(doc.text, /safe message volume to ~2\^64 blocks per key/);
+  assert.match(algorithmMirror, /For general-purpose AES-CMAC use, SP 800-38B Appendix B recommends at most 2\^48 messages per key/);
+  assert.match(algorithmMirror, /birthday-collision scale near 2\^64 arbitrary messages/);
+  assert.doesNotMatch(algorithmMirror, /safe message volume to ~2\^64 blocks per key/);
 });
