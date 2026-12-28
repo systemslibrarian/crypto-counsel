@@ -1411,3 +1411,15 @@ test('AES-GCM-SIV and Nonce Guard references scope repeated inputs and recommend
   assert.match(demo.text, /mandatory-to-implement suite is TLS_AES_128_GCM_SHA256/);
   assert.doesNotMatch(demo.text, /keystream is never reused/i);
 });
+
+test('PLONK reference scopes use of a universal setup and its proof byte example', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find(entry => entry.id === 'plonk');
+  const context = app.getContext('What setup and proof encoding does KZG-based PLONK in snarkjs use?');
+  assert.ok(context.sources.find(source => source.id === doc.id)?.complete);
+  assert.match(doc.text, /supported degree bound/);
+  assert.match(doc.text, /A circuit still has to be compiled and preprocessed/);
+  assert.match(doc.text, /768 proof-data bytes, with public inputs supplied separately/);
+  assert.match(doc.text, /upstream Zcash Halo 2 uses a different commitment backend/);
+});
