@@ -7,6 +7,19 @@ import { loadApp } from './app-runtime.mjs';
 const corpus = JSON.parse(readFileSync(new URL('../corpus.json', import.meta.url), 'utf8'));
 const html = process.env.COUNSEL_APP_HTML || fileURLToPath(new URL('../index.html', import.meta.url));
 
+test('PAKE Gate retrieval separates the classroom SRP profile from its RFC references', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_pake_gate');
+  const context = app.getContext('What does PAKE Gate teach about SRP-6a, RFC 2945, and RFC 5054?');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /uses SHA-256 with the 4096-bit group and generator 5 from RFC 5054 Appendix A/);
+  assert.match(doc.text, /RFC 5054's TLS-SRP profile uses SHA-1/);
+  assert.match(doc.text, /RFC 2945 describes the earlier SRP-3 exchange/);
+  assert.match(doc.text, /A passive recording alone gives an observer no direct offline password test/);
+});
+
 test('Sphinx Mix retrieval distinguishes its sample and packet format from Lightning', () => {
   const app = loadApp(html);
   app.load(corpus);
