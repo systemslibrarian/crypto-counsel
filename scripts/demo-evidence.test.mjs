@@ -253,6 +253,20 @@ test('the LMS and HSS algorithm entry distinguishes interoperability from signin
   assert.doesNotMatch(doc.text, /Levinshtein/);
 });
 
+test('the ChaCha20-Poly1305 course reference requires unique nonces under each key', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const context = app.getContext('How does ChaCha20-Poly1305 in RFC 8439 ensure nonce uniqueness with TLS records?');
+  const doc = corpus.find(entry => entry.id === 'chacha20poly');
+  assert.ok(context.sources.find(source => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /Every encryption under a given key needs a unique nonce/);
+  assert.match(doc.text, /Do not use random 96-bit nonces as a substitute for uniqueness/);
+  assert.match(doc.text, /padded record sequence number and the traffic IV/);
+  assert.match(doc.text, /Constant-time behavior still depends on the implementation and platform/);
+  assert.doesNotMatch(doc.text, /safe random generation|eliminating cache-timing attacks/);
+});
+
 test('FALCON-512 reference distinguishes signing arithmetic from deployment timing', () => {
   const app = loadApp(html);
   app.load(corpus);
