@@ -549,6 +549,9 @@ test('Phantom Vault answers keep the exact input encoding and trimming rules', (
   assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
   assert.match(context.text, /entered UTF-8 bytes, including spaces, without Unicode normalization/);
   assert.match(context.text, /trims surrounding whitespace from service and username, while preserving their case/);
+  assert.match(context.text, /same passphrase, service, username, version, output length and character classes/);
+  assert.match(context.text, /Reusing the service context by itself does not establish that passwords match/);
+  assert.match(context.text, /storage-oriented PBKDF2 profile with salt requirements/);
 });
 
 test('named Shelf Oracle retrieval distinguishes observed residuals from modeled growth', () => {
