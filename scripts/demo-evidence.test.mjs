@@ -7,6 +7,20 @@ import { loadApp } from './app-runtime.mjs';
 const corpus = JSON.parse(readFileSync(new URL('../corpus.json', import.meta.url), 'utf8'));
 const html = process.env.COUNSEL_APP_HTML || fileURLToPath(new URL('../index.html', import.meta.url));
 
+test('Search Vault retrieval distinguishes the search token from decryption keys', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_search_vault');
+  const context = app.getContext('What key does the Search Vault server use to find postings, and what keys stay with the client?');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /client keeps the long-term derivation keys and the posting and document decryption keys/);
+  assert.match(doc.text, /uses the search token as the HMAC key for that query's index addresses/);
+  assert.match(doc.text, /versioned domain labels and length-framed inputs/);
+  assert.match(doc.text, /keywords are trimmed, lowercased, and encoded as UTF-8/);
+  assert.match(doc.text, /each posting is sealed with AES-256-GCM and binds its index address as associated data/);
+});
+
 test('Falcon Seal retrieval distinguishes valid signature bytes from signer identity', () => {
   const app = loadApp(html);
   app.load(corpus);
