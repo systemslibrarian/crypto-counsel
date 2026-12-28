@@ -253,6 +253,34 @@ test('the LMS and HSS algorithm entry distinguishes interoperability from signin
   assert.doesNotMatch(doc.text, /Levinshtein/);
 });
 
+test('the two PIR entries distinguish full download, replicated queries, and computational assumptions', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const fixtures = [
+    ['it_pir', 'How does Information-Theoretic PIR work with one server and multiple servers?', [
+      /downloading the complete database hides the desired index/,
+      /two-server XOR example uses a uniformly random query mask/,
+      /different collusion thresholds/,
+      /Query privacy is separate/,
+    ]],
+    ['cpir', 'What does Computational PIR guarantee for a private query?', [
+      /Computational assumptions/,
+      /client encrypts its selector under its own key/,
+      /each scan the full teaching shelf/,
+      /preprocessing or amortize work/,
+      /Query privacy is separate/,
+    ]],
+  ];
+  for (const [id, question, checks] of fixtures) {
+    const context = app.getContext(question);
+    const doc = corpus.find(entry => entry.id === id);
+    assert.ok(context.sources.find(source => source.id === id)?.complete, id);
+    assert.ok(context.text.includes(doc.text), id);
+    for (const check of checks) assert.match(doc.text, check);
+    assert.doesNotMatch(doc.text, /Security Bits:/);
+  }
+});
+
 test('the SM2 Encryption entry identifies the encryption standard and the separate TLS roles', () => {
   const app = loadApp(html);
   app.load(corpus);
