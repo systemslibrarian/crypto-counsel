@@ -1383,3 +1383,15 @@ test('XMSS reference separates signer state and the NIST deployment profile', ()
   assert.match(doc.text, /hardware cryptographic module that does not permit export/);
   assert.match(doc.text, /does not establish profile compliance/);
 });
+
+test('HKDF reference separates salt, context, and output length', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find(entry => entry.id === 'hkdf');
+  const context = app.getContext('What does HKDF-SHA-256 do with salt, context information and output length?');
+  assert.ok(context.sources.find(source => source.id === doc.id)?.complete);
+  assert.match(doc.text, /If the salt is absent, RFC 5869 uses HashLen zero bytes/);
+  assert.match(doc.text, /output limit is 8,160 bytes/);
+  assert.match(doc.text, /Expansion does not add entropy to the input secret/);
+  assert.match(doc.text, /password-specific KDF/);
+});
