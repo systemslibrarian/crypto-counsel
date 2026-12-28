@@ -1423,3 +1423,19 @@ test('PLONK reference scopes use of a universal setup and its proof byte example
   assert.match(doc.text, /768 proof-data bytes, with public inputs supplied separately/);
   assert.match(doc.text, /upstream Zcash Halo 2 uses a different commitment backend/);
 });
+
+test('key exchange references distinguish raw X25519 and ML-KEM wire objects', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const checks = [
+    ['curve25519', 'What does Curve25519 / X25519 RFC 7748 require for a 32-byte output and the all-zero check?', /TLS 1.3 requires that check and abort/],
+    ['mlkem768', 'What does FIPS 203 say about ML-KEM-768 output sizes?', /1,184-byte encapsulation key, a 1,088-byte ciphertext/],
+    ['mlkem1024', 'What are ML-KEM-1024 encapsulation key and ciphertext sizes?', /1,568-byte encapsulation key, a 1,568-byte ciphertext/]
+  ];
+  for (const [id, query, assertion] of checks) {
+    const doc = corpus.find(entry => entry.id === id);
+    const context = app.getContext(query);
+    assert.ok(context.sources.find(source => source.id === id)?.complete);
+    assert.match(doc.text, assertion);
+  }
+});
