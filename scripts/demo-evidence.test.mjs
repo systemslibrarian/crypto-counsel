@@ -7,6 +7,20 @@ import { loadApp } from './app-runtime.mjs';
 const corpus = JSON.parse(readFileSync(new URL('../corpus.json', import.meta.url), 'utf8'));
 const html = process.env.COUNSEL_APP_HTML || fileURLToPath(new URL('../index.html', import.meta.url));
 
+test('Sphinx Mix retrieval distinguishes its sample and packet format from Lightning', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_sphinx_mix');
+  const context = app.getContext('What does Sphinx Mix teach about the fixed packet length, the Peel sample, and Lightning BOLT #4?');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /a 1,248-byte teaching packet with a 176-byte routing block and a 16-byte header MAC/);
+  assert.match(doc.text, /a 1,366-byte onion packet with a 1,300-byte routing-information field/);
+  assert.match(doc.text, /require Lightning's own wire format and test vectors/);
+  assert.match(doc.text, /Peel creates its own three-hop sample, separate from Build/);
+  assert.match(doc.text, /compares the delivery identifier and the exact recovered message bytes with the expected sample/);
+});
+
 test('SM2 Forge retrieval separates the national encryption example from the TLS profile', () => {
   const app = loadApp(html);
   app.load(corpus);
