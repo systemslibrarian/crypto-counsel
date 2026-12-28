@@ -89,6 +89,10 @@ test('SM2 Forge retrieval separates the national encryption example from the TLS
   assert.match(doc.text, /CertificateVerify uses TLSv1\.3\+GM\+Cipher\+Suite/);
   assert.match(doc.text, /1234567812345678 for checking the peer's SM2 certificate, subject to the issuing CA's choice/);
   assert.match(doc.text, /23 and 16 ASCII bytes, encoded as the big-endian bit lengths 00b8 and 0080/);
+  assert.match(doc.text, /SM2 specifies its own signing and verification equations in GB\/T 32918\.2-2016/);
+  assert.match(doc.text, /ECDSA also requires nonce discipline and uses different signature equations/);
+  assert.match(doc.text, /compares specific fixture components and signature verification/);
+  assert.doesNotMatch(doc.text, /same arithmetic that breaks ECDSA/i);
 });
 
 test('X3DH Wire retrieval names XEdDSA, optional prekey and classroom AEAD scope', () => {
