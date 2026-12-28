@@ -1395,3 +1395,19 @@ test('HKDF reference separates salt, context, and output length', () => {
   assert.match(doc.text, /Expansion does not add entropy to the input secret/);
   assert.match(doc.text, /password-specific KDF/);
 });
+
+test('AES-GCM-SIV and Nonce Guard references scope repeated inputs and recommended nonces', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const algorithm = corpus.find(entry => entry.id === 'aes256gcmsiv');
+  const demo = corpus.find(entry => entry.id === 'demo_crypto_lab_nonce_guard');
+  const algorithmContext = app.getContext('What nonce policy does RFC 8452 recommend for AES-256-GCM-SIV?');
+  const demoContext = app.getContext('What does Nonce Guard demonstrate about AES-GCM-SIV repeated inputs and associated data?');
+  assert.ok(algorithmContext.sources.find(source => source.id === algorithm.id)?.complete);
+  assert.ok(demoContext.sources.find(source => source.id === demo.id)?.complete);
+  assert.match(algorithm.text, /recommends random 96-bit nonces and advises against intentional reuse/);
+  assert.match(algorithm.text, /plaintext and associated data reproduces the encrypted result/);
+  assert.match(demo.text, /length is visible regardless/i);
+  assert.match(demo.text, /mandatory-to-implement suite is TLS_AES_128_GCM_SHA256/);
+  assert.doesNotMatch(demo.text, /keystream is never reused/i);
+});
