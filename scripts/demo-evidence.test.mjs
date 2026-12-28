@@ -253,6 +253,23 @@ test('the LMS and HSS algorithm entry distinguishes interoperability from signin
   assert.doesNotMatch(doc.text, /Levinshtein/);
 });
 
+test('RSA-OAEP references distinguish encryption from signatures and count bytes', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  for (const [bits, limit, ciphertext] of [[2048, 190, 256], [4096, 446, 512]]) {
+    const id = 'rsa_oaep_' + bits;
+    const doc = corpus.find(entry => entry.id === id);
+    const context = app.getContext('What is RSA-OAEP-' + bits + ' used for, and what is its byte limit?');
+    assert.ok(context.sources.find(source => source.id === id)?.complete);
+    assert.ok(context.text.includes(doc.text));
+    assert.ok(doc.text.includes('the maximum plaintext is ' + limit + ' bytes'));
+    assert.ok(doc.text.includes('Ciphertext occupies ' + ciphertext + ' bytes'));
+    assert.match(doc.text, /Java JAR signing, code signing and document signing require a digital signature scheme/);
+    assert.match(doc.text, /RFC 8017 §8 specifies RSA signature schemes/);
+    assert.doesNotMatch(doc.text, /Use Cases:.*signing/);
+  }
+});
+
 test('the HQC reference distinguishes selection and assumption diversity from a security guarantee', () => {
   const app = loadApp(html);
   app.load(corpus);
