@@ -253,6 +253,21 @@ test('the LMS and HSS algorithm entry distinguishes interoperability from signin
   assert.doesNotMatch(doc.text, /Levinshtein/);
 });
 
+test('the OT Extension entry scopes setup assumptions and the receiver byte counter', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const context = app.getContext('How does OT Extension use base OTs and what are receiver correction bytes?');
+  const doc = corpus.find(entry => entry.id === 'ot_extension');
+  assert.ok(context.sources.find(source => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /Symmetric extension work does not make a classical base setup post-quantum/);
+  assert.match(doc.text, /base OTs must still be supplied/);
+  assert.match(doc.text, /semi-honest protocol in §3/);
+  assert.match(doc.text, /receiver correction bytes cover one direction/);
+  assert.match(doc.text, /Sender payloads, setup and framing have separate costs/);
+  assert.doesNotMatch(doc.text, /Post-Quantum Security Bits:/);
+});
+
 test('the two PIR entries distinguish full download, replicated queries, and computational assumptions', () => {
   const app = loadApp(html);
   app.load(corpus);
