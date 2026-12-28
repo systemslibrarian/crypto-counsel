@@ -253,6 +253,20 @@ test('the LMS and HSS algorithm entry distinguishes interoperability from signin
   assert.doesNotMatch(doc.text, /Levinshtein/);
 });
 
+test('FALCON-512 reference distinguishes signing arithmetic from deployment timing', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const context = app.getContext('What does FALCON-512 signing require of native or emulated arithmetic?');
+  const doc = corpus.find(entry => entry.id === 'falcon512');
+  assert.ok(context.sources.find(source => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /selected Falcon for standardization in 2022/);
+  assert.match(doc.text, /native floating-point operations or emulate its floating-point arithmetic using integer operations/);
+  assert.match(doc.text, /compiler and target processor/);
+  assert.match(doc.text, /does not establish the numerical precision or side-channel behavior of a deployed signer/);
+  assert.match(doc.text, /does not validate the timing behavior of a production signer/);
+});
+
 test('RSA-OAEP references distinguish encryption from signatures and count bytes', () => {
   const app = loadApp(html);
   app.load(corpus);
