@@ -1354,3 +1354,20 @@ test('FROST reference separates the informational signing specification from key
   assert.match(doc.text, /trusted-dealer example in Appendix C/);
   assert.match(doc.text, /application handles absent signers and recovery after an abort/);
 });
+
+test('verifiable sharing references separate dealer consistency, hiding, and binding', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const feldman = corpus.find(entry => entry.id === 'feldman_vss');
+  const pedersen = corpus.find(entry => entry.id === 'pedersen_vss');
+  const feldmanContext = app.getContext('What do Feldman VSS commitments establish about a trusted dealer and Shamir shares?');
+  const pedersenContext = app.getContext('What conditions make Pedersen VSS commitments hiding and computationally binding?');
+  assert.ok(feldmanContext.sources.find(source => source.id === feldman.id)?.complete);
+  assert.ok(pedersenContext.sources.find(source => source.id === pedersen.id)?.complete);
+  assert.match(feldman.text, /same authenticated commitment list/);
+  assert.match(feldman.text, /deterministic and do not provide hiding/);
+  assert.match(feldman.text, /Distributed key generation requires a separate protocol/);
+  assert.match(pedersen.text, /Fresh, uniform, independent blinding/);
+  assert.match(pedersen.text, /no participant know the discrete-log relation/);
+  assert.match(pedersen.text, /does not certify the randomness used by the dealer/);
+});
