@@ -1439,3 +1439,17 @@ test('key exchange references distinguish raw X25519 and ML-KEM wire objects', (
     assert.match(doc.text, assertion);
   }
 });
+
+test('AES-CMAC reference states NIST Appendix B per-key message-span limits', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find(entry => entry.id === 'cmac_aes');
+  const context = app.getContext('What per-key usage bounds does NIST SP 800-38B Appendix B recommend for AES-CMAC?');
+  assert.ok(context.sources.find(source => source.id === 'cmac_aes')?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /birthday-collision scale of about 2\^64 messages; that is not a safe per-key allowance/);
+  assert.match(doc.text, /no more than 2\^48 messages per key for general-purpose AES-CMAC use/);
+  assert.match(doc.text, /higher confidence, it recommends measuring the total message span in blocks and limiting that span to no more than 2\^48 blocks/);
+  assert.match(doc.text, /counting all implementations that share the key/);
+  assert.doesNotMatch(doc.text, /safe message volume to ~2\^64 blocks per key/);
+});
