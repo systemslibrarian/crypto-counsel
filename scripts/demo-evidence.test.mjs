@@ -253,6 +253,21 @@ test('the LMS and HSS algorithm entry distinguishes interoperability from signin
   assert.doesNotMatch(doc.text, /Levinshtein/);
 });
 
+test('the SM2 Encryption entry identifies the encryption standard and the separate TLS roles', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const context = app.getContext('What does GB/T 32918.4-2016 SM2 Encryption establish about sender identity?');
+  const doc = corpus.find(entry => entry.id === 'sm2_enc');
+  assert.ok(context.sources.find(source => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /GB\/T 32918\.4-2016 specifies SM2 public-key encryption/);
+  assert.match(doc.text, /14888-3:2018 concerns digital signatures/);
+  assert.match(doc.text, /does not authenticate the sender/);
+  assert.match(doc.text, /SM2 with SM3 for signatures, ephemeral ECDH over curveSM2 for key establishment, and SM4-GCM or SM4-CCM for traffic encryption/);
+  assert.match(doc.text, /does not use the SM2 public-key encryption scheme or the separate SM2 key-exchange protocol/);
+  assert.match(doc.text, /does not establish compatibility with a different envelope or wire format/);
+});
+
 test('the SPDZ algorithm entry separates online security from preprocessing', () => {
   const app = loadApp(html);
   app.load(corpus);
