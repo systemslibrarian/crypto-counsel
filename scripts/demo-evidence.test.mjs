@@ -1371,3 +1371,15 @@ test('verifiable sharing references separate dealer consistency, hiding, and bin
   assert.match(pedersen.text, /no participant know the discrete-log relation/);
   assert.match(pedersen.text, /does not certify the randomness used by the dealer/);
 });
+
+test('XMSS reference separates signer state and the NIST deployment profile', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find(entry => entry.id === 'xmss');
+  const context = app.getContext('How does XMSS handle one-time leaf state under NIST SP 800-208?');
+  assert.ok(context.sources.find(source => source.id === doc.id)?.complete);
+  assert.match(doc.text, /Each leaf index is used at most once/);
+  assert.match(doc.text, /Persist the updated signing index before releasing a signature/);
+  assert.match(doc.text, /hardware cryptographic module that does not permit export/);
+  assert.match(doc.text, /does not establish profile compliance/);
+});
