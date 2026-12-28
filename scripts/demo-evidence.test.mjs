@@ -7,6 +7,20 @@ import { loadApp } from './app-runtime.mjs';
 const corpus = JSON.parse(readFileSync(new URL('../corpus.json', import.meta.url), 'utf8'));
 const html = process.env.COUNSEL_APP_HTML || fileURLToPath(new URL('../index.html', import.meta.url));
 
+test('SPHINCS+ Ledger retrieval distinguishes signed message bytes from the collection', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_sphincs_ledger');
+  const context = app.getContext('What does SPHINCS+ Ledger teach about signing and the browser ledger?');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /each signature covers the exact UTF-8 message bytes under its own public key/i);
+  assert.match(doc.text, /author and timestamp are unsigned/i);
+  assert.match(doc.text, /does not authenticate entry order or completeness/i);
+  assert.match(doc.text, /identifying a signer requires an independently trusted public-key binding/i);
+  assert.match(doc.text, /browser application is for teaching/i);
+});
+
 test('Lattice Fault retrieval scopes the simulated trace and its current inputs', () => {
   const app = loadApp(html);
   app.load(corpus);
