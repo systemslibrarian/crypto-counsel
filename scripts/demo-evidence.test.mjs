@@ -52,6 +52,9 @@ test('Protocol Compose retrieval scopes the record-composition checklist', () =>
   assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
   assert.match(context.text, /covers the selected construction and verification order/);
   assert.match(context.text, /replay handling require separate review/);
+  assert.match(context.text, /SSH’s original binary packet format authenticates the sequence number and the unencrypted packet/);
+  assert.match(context.text, /Equal SSH payloads can have different MAC inputs/);
+  assert.match(context.text, /Eligible CBC suites could negotiate Encrypt-then-MAC under RFC 7366/);
 });
 
 test('named WEP retrieval preserves source-backed attack distinctions and teaching limits', () => {
