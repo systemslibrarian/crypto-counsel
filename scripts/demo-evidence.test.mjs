@@ -237,6 +237,22 @@ test('named SPDZ Forge retrieval scopes authentication and abort', () => {
   assert.match(doc.text, /knows one operand can infer the other/);
 });
 
+test('the LMS and HSS algorithm entry distinguishes interoperability from signing conformance', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const context = app.getContext('What are LMS and HSS and can I use them for firmware?');
+  const doc = corpus.find((entry) => entry.id === 'lms_hss');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /Leighton–Micali Signatures/);
+  assert.match(doc.text, /RFC 8554 specifies the algorithms and wire formats/);
+  assert.match(doc.text, /SP 800-208 profiles selected parameter sets and signing implementations/);
+  assert.match(doc.text, /CNSA 2.0.*also specifies ML-DSA/);
+  assert.match(doc.text, /persist the updated allocation state before releasing a signature/);
+  assert.match(doc.text, /require a conforming hardware cryptographic module/);
+  assert.doesNotMatch(doc.text, /Levinshtein/);
+});
+
 test('the SPDZ algorithm entry separates online security from preprocessing', () => {
   const app = loadApp(html);
   app.load(corpus);
