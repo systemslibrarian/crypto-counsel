@@ -7,6 +7,20 @@ import { loadApp } from './app-runtime.mjs';
 const corpus = JSON.parse(readFileSync(new URL('../corpus.json', import.meta.url), 'utf8'));
 const html = process.env.COUNSEL_APP_HTML || fileURLToPath(new URL('../index.html', import.meta.url));
 
+test('SM2 Forge retrieval separates the national encryption example from the TLS profile', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find((entry) => entry.id === 'demo_crypto_lab_sm2_forge');
+  const context = app.getContext('What does SM2 Forge teach about RFC 8998, signer identifiers, and SM2 encryption?');
+  assert.ok(context.sources.find((source) => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /SM2 signatures for authentication, ECDHE over curveSM2 for key agreement, and SM4 for record protection/);
+  assert.match(doc.text, /The separate SM2 public-key encryption exercise uses national-standard examples outside the TLS profile/);
+  assert.match(doc.text, /CertificateVerify uses TLSv1\.3\+GM\+Cipher\+Suite/);
+  assert.match(doc.text, /1234567812345678 for checking the peer's SM2 certificate, subject to the issuing CA's choice/);
+  assert.match(doc.text, /23 and 16 ASCII bytes, encoded as the big-endian bit lengths 00b8 and 0080/);
+});
+
 test('X3DH Wire retrieval names XEdDSA, optional prekey and classroom AEAD scope', () => {
   const app = loadApp(html);
   app.load(corpus);
