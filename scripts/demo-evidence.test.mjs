@@ -1340,3 +1340,17 @@ test('BIKE comparison distinguishes FIPS 203 from HQC selection', () => {
   assert.match(hqc.text, /Status: Selected by NIST, standard in development/);
   assert.doesNotMatch(context.text, /HQC for standardized deployments/);
 });
+
+test('FROST reference separates the informational signing specification from key setup', () => {
+  const app = loadApp(html);
+  app.load(corpus);
+  const doc = corpus.find(entry => entry.id === 'frost');
+  const context = app.getContext('What does RFC 9591 say about FROST threshold Schnorr signing and key generation?');
+  assert.ok(context.sources.find(source => source.id === doc.id)?.complete);
+  assert.ok(context.text.includes(doc.text));
+  assert.match(doc.text, /informational IRTF Crypto Forum Research Group specification/);
+  assert.match(doc.text, /without reconstructing the group private key during signing/);
+  assert.match(doc.text, /leaves distributed key generation out of scope/);
+  assert.match(doc.text, /trusted-dealer example in Appendix C/);
+  assert.match(doc.text, /application handles absent signers and recovery after an abort/);
+});
